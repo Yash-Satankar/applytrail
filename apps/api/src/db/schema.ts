@@ -5,6 +5,7 @@ import {
   EVENT_DISPOSITIONS,
   EVENT_SOURCES,
   WORK_MODES,
+  type ApiTokenKind,
   type LlmProvider,
   type LlmTask,
   type PortalDecision,
@@ -128,6 +129,8 @@ export const apiTokens = pgTable(
     name: text('name').notNull(),
     tokenHash: text('token_hash').notNull().unique(),
     tokenPrefix: text('token_prefix').notNull(), // first chars, shown in UI to identify a token
+    /** What the token may reach: the extension's endpoints, or only the Applyright log endpoint. */
+    kind: text('kind').$type<ApiTokenKind>().notNull().default('extension'),
     lastUsedAt: timestamp('last_used_at', { withTimezone: true }),
     revokedAt: timestamp('revoked_at', { withTimezone: true }),
     createdAt: createdAt(),
@@ -301,6 +304,36 @@ export const jobDescriptions = pgTable(
     index('job_descriptions_application_idx').on(t.applicationId, t.capturedAt),
     uniqueIndex('job_descriptions_application_hash_uq').on(t.applicationId, t.contentHash),
     index('job_descriptions_search_idx').using('gin', t.search),
+  ],
+);
+
+/**
+ * The exact tailored resume sent with an application (logged by Applyright), so "what did I
+ * send them?" has an answer weeks later. One row per distinct version (hash of the text, or of
+ * the file name when no text was sent).
+ */
+export const applicationResumes = pgTable(
+  'application_resumes',
+  {
+    id: id(),
+    userId: userId(),
+    applicationId: uuid('application_id')
+      .notNull()
+      .references(() => applications.id, { onDelete: 'cascade' }),
+    fileName: text('file_name').notNull(),
+    /** Free label from the sender, e.g. "acme-node-backend v2". */
+    label: text('label'),
+    /** Plain text of the tailored resume, when sent (used by prep and Ask). */
+    content: text('content'),
+    contentHash: text('content_hash').notNull(),
+    keywordsMatched: jsonb('keywords_matched').$type<string[]>().notNull().default([]),
+    keywordGaps: jsonb('keyword_gaps').$type<string[]>().notNull().default([]),
+    source: eventSource('source').notNull(),
+    sentAt: timestamp('sent_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    index('application_resumes_application_idx').on(t.applicationId, t.sentAt),
+    uniqueIndex('application_resumes_application_hash_uq').on(t.applicationId, t.contentHash),
   ],
 );
 

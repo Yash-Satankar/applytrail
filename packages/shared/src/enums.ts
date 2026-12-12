@@ -34,8 +34,9 @@ export const STATUS_LABELS: Record<ApplicationStatus, string> = {
  * Where a status change (or a record) came from. Shown on every timeline entry.
  * - manual / import / share / extension: the user did it (manual rules)
  * - extension_auto / portal / email / system: inferred by software (automatic rules)
+ * - applyright: logged by the Applyright plugin after the user approved the submission (manual rules)
  */
-export const EVENT_SOURCES = ['manual', 'import', 'share', 'extension', 'extension_auto', 'portal', 'email', 'system'] as const;
+export const EVENT_SOURCES = ['manual', 'import', 'share', 'extension', 'extension_auto', 'portal', 'email', 'system', 'applyright'] as const;
 export type EventSource = (typeof EVENT_SOURCES)[number];
 
 export const WORK_MODES = ['onsite', 'hybrid', 'remote', 'unknown'] as const;
@@ -73,6 +74,10 @@ export const APPLICATION_SOURCE_LABELS: Record<ApplicationSource, string> = {
   email: 'Email',
   other: 'Other',
 };
+
+/** Kinds of long-lived API token. Each kind may only reach its own endpoints. */
+export const API_TOKEN_KINDS = ['extension', 'applyright'] as const;
+export type ApiTokenKind = (typeof API_TOKEN_KINDS)[number];
 
 export const CONTACT_ROLES = ['recruiter', 'hiring_manager', 'interviewer', 'referrer', 'other'] as const;
 export type ContactRole = (typeof CONTACT_ROLES)[number];

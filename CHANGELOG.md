@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Applyright bridge
+- **Log applications from Applyright.** Settings → Applyright creates a token that can only call `POST /api/integrations/applyright/applications`. After you approve and submit an application in Claude, Applyright logs it: company, role, link, JD, the answers you gave and the exact tailored resume (file name, text, keywords matched and gaps).
+- Same posting → same record (no duplicates); a job you saved earlier moves to Applied on the timeline with the source "Applyright".
+- **Resume sent** on each application's Q&A tab: every tailored version you sent for that job, so "what did I send them?" has an answer when a recruiter calls weeks later. Included in the data export.
+- API tokens now have a kind (`extension` or `applyright`); each kind reaches only its own endpoints.
+
 ## 1.0.0 (self-hostable release)
 
 The first public release. Everything below is optional and can be switched off per server (`FEATURE_*`) and per user (Settings → Features).

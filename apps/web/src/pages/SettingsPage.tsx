@@ -22,6 +22,7 @@ import { describeDevice } from '../lib/device';
 import { formatDate, relativeDays } from '../lib/format';
 import { useThemePref, type ThemePref } from '../lib/theme';
 import { ExtensionSection } from './settings/ExtensionSection';
+import { ApplyrightSection } from './settings/ApplyrightSection';
 import { AiSection } from './settings/AiSection';
 import { EmailSection } from './settings/EmailSection';
 import { FeaturesSection } from './settings/FeaturesSection';
@@ -48,6 +49,8 @@ export function SettingsPage({ user }: { user: CurrentUser }) {
       <div className="px-4">{profile.data && <ResumeEditor profile={profile.data} />}</div>
 
       {extensionOn !== false && <ExtensionSection />}
+
+      <ApplyrightSection />
 
       <AiSection />
 

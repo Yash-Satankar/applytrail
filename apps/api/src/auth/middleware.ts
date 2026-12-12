@@ -1,3 +1,4 @@
+import type { ApiTokenKind } from '@jt/shared';
 import type { NextFunction, Request, RequestHandler, Response } from 'express';
 import { env } from '../config/env';
 import type { Db } from '../db/client';
@@ -9,6 +10,7 @@ export interface AuthContext {
   via: 'session' | 'token';
   sessionId?: string;
   tokenId?: string;
+  tokenKind?: ApiTokenKind;
 }
 
 declare global {
@@ -44,7 +46,7 @@ export function authenticate(db: Db): RequestHandler {
       const token = header.slice(7).trim();
       const row = token.startsWith(API_TOKEN_PREFIX) ? await validateApiToken(db, token) : null;
       if (!row) return next(unauthorized('Invalid or revoked API token'));
-      req.auth = { userId: row.userId, via: 'token', tokenId: row.id };
+      req.auth = { userId: row.userId, via: 'token', tokenId: row.id, tokenKind: row.kind };
       return next();
     }
 

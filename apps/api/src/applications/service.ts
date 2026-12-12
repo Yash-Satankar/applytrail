@@ -19,6 +19,7 @@ import { isUniqueViolation, type Db, type DbOrTx } from '../db/client';
 import {
   applicationAnswers,
   applicationContacts,
+  applicationResumes,
   applications,
   companies,
   contacts,
@@ -217,7 +218,7 @@ async function loadOwned(db: DbOrTx, userId: string, id: string) {
 /** Full detail: application, company, JD (latest content + history), timeline, Q&A, contacts. */
 export async function getApplication(db: DbOrTx, userId: string, id: string) {
   const app = await loadOwned(db, userId, id);
-  const [company, jds, events, answers, contactRows] = await Promise.all([
+  const [company, jds, events, answers, contactRows, resumes] = await Promise.all([
     db.query.companies.findFirst({ where: eq(companies.id, app.companyId) }),
     db
       .select({
@@ -245,6 +246,11 @@ export async function getApplication(db: DbOrTx, userId: string, id: string) {
       .from(applicationContacts)
       .innerJoin(contacts, eq(contacts.id, applicationContacts.contactId))
       .where(eq(applicationContacts.applicationId, id)),
+    db
+      .select()
+      .from(applicationResumes)
+      .where(eq(applicationResumes.applicationId, id))
+      .orderBy(desc(applicationResumes.sentAt)),
   ]);
 
   const latestJd = jds[0]
@@ -259,6 +265,8 @@ export async function getApplication(db: DbOrTx, userId: string, id: string) {
     timeline: events.map(serializeEvent),
     answers: answers.map(({ search: _s, userId: _u, ...a }) => a),
     contacts: contactRows.map(({ contact }) => serializeContact(contact)),
+    /** Tailored resume versions sent for this job (newest first), logged by Applyright. */
+    resumes: resumes.map(({ userId: _u, contentHash: _h, ...r }) => r),
   };
 }
 

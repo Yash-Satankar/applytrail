@@ -1,4 +1,4 @@
-import { parseLpa, type Draft, type DraftRequest, type PrepOutdatedReason, type PrepPack, parseRelocation, type ApplicationStatus, type PortalSite, type Feature, type FeatureState, type LlmProvider, type LlmTask, type ModelChoice, type UserFeatures } from '@jt/shared';
+import { parseLpa, type ApiTokenKind, type Draft, type DraftRequest, type PrepOutdatedReason, type PrepPack, parseRelocation, type ApplicationStatus, type PortalSite, type Feature, type FeatureState, type LlmProvider, type LlmTask, type ModelChoice, type UserFeatures } from '@jt/shared';
 import { keepPreviousData, useMutation, useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query';
 import { api } from './client';
 import type {
@@ -303,6 +303,7 @@ export function useSaveRecruiter(applicationId: string) {
 export interface ApiTokenRow {
   id: string;
   name: string;
+  kind: ApiTokenKind;
   tokenPrefix: string;
   lastUsedAt: string | null;
   revokedAt: string | null;
@@ -315,7 +316,8 @@ export const useApiTokens = () =>
 export function useCreateApiToken() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (name: string) => api<{ token: ApiTokenRow & { token: string } }>('/auth/tokens', { method: 'POST', json: { name } }),
+    mutationFn: (input: string | { name: string; kind: ApiTokenKind }) =>
+      api<{ token: ApiTokenRow & { token: string } }>('/auth/tokens', { method: 'POST', json: typeof input === 'string' ? { name: input } : input }),
     onSuccess: () => void qc.invalidateQueries({ queryKey: ['api-tokens'] }),
   });
 }

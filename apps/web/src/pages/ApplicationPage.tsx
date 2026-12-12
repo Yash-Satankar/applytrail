@@ -567,6 +567,41 @@ function JdTab({ app }: { app: ApplicationDetail }) {
 
 // ---------------------------------------------------------------- Q&A
 
+/** "What did I send them?": the tailored resume version(s) Applyright logged for this job. */
+function SentResumes({ app }: { app: ApplicationDetail }) {
+  const toast = useToast();
+  const [openId, setOpenId] = useState<string | null>(null);
+  return (
+    <section aria-label="Resume sent" className="flex flex-col gap-2">
+      <div className="text-sm font-semibold">Resume sent</div>
+      {app.resumes.map((r) => (
+        <div key={r.id} className="gi flex-col items-stretch gap-1">
+          <div className="flex items-center gap-2">
+            <Icon name="file" className="text-ink-2" />
+            <div className="min-w-0 flex-1">
+              <div className="truncate text-sm leading-5 font-semibold">{r.label ?? r.fileName}</div>
+              <div className="ev-time leading-4">
+                {r.fileName} · {formatDateTime(r.sentAt)} · {EVENT_SOURCE_LABELS[r.source]}
+              </div>
+            </div>
+            {r.content && (
+              <>
+                <IconButton icon="copy" label="Copy resume text" onClick={() => navigator.clipboard.writeText(r.content!).then(() => toast({ message: 'Copied', tone: 'info' }))} />
+                <Button variant="quiet" className="px-3 text-sm" onClick={() => setOpenId(openId === r.id ? null : r.id)}>
+                  {openId === r.id ? 'Hide' : 'Show'}
+                </Button>
+              </>
+            )}
+          </div>
+          {r.keywordsMatched.length > 0 && <div className="hint">Matched: {r.keywordsMatched.join(', ')}</div>}
+          {r.keywordGaps.length > 0 && <div className="hint">Gaps (left out): {r.keywordGaps.join(', ')}</div>}
+          {openId === r.id && r.content && <article className="read text-sm whitespace-pre-wrap">{r.content}</article>}
+        </div>
+      ))}
+    </section>
+  );
+}
+
 type DraftAnswer = { question: string; answer: string; libraryItemId: string | null };
 
 function QaTab({ app }: { app: ApplicationDetail }) {
@@ -583,6 +618,7 @@ function QaTab({ app }: { app: ApplicationDetail }) {
   if (!draft) {
     return (
       <div className="flex max-w-[560px] flex-col gap-3">
+        {app.resumes.length > 0 && <SentResumes app={app} />}
         <Button
           className="w-full"
           onClick={() => {

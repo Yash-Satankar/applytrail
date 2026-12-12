@@ -96,6 +96,19 @@ export interface Contact {
   notes: string | null;
 }
 
+/** A tailored resume version sent with this application (logged by Applyright). */
+export interface SentResume {
+  id: string;
+  applicationId: string;
+  fileName: string;
+  label: string | null;
+  content: string | null;
+  keywordsMatched: string[];
+  keywordGaps: string[];
+  source: EventSource;
+  sentAt: string;
+}
+
 export interface ApplicationDetail extends ApplicationSummary {
   company: { id: string; name: string; website: string | null; careersUrl: string | null } | null;
   jd: (JdMeta & { content: string }) | null;
@@ -103,6 +116,7 @@ export interface ApplicationDetail extends ApplicationSummary {
   timeline: TimelineEvent[];
   answers: Answer[];
   contacts: Contact[];
+  resumes: SentResume[];
 }
 
 export interface DuplicateMatch {

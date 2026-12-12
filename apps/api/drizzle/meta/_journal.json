@@ -127,6 +127,13 @@
       "when": 1791307229824,
       "tag": "0017_accounts",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1797050920406,
+      "tag": "0018_applyright_bridge",
+      "breakpoints": true
     }
   ]
 }

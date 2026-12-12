@@ -53,6 +53,7 @@ export const EVENT_SOURCE_BADGE: Record<EventSource, string> = {
   portal: 'portal',
   email: 'email',
   system: 'system',
+  applyright: 'applyright',
 };
 
 export { isAutomaticSource };

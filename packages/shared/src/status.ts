@@ -14,8 +14,9 @@ export type EventDisposition = (typeof EVENT_DISPOSITIONS)[number];
  * Sources that represent a deliberate user action rather than machine inference.
  * 'extension' = the user clicked something in the extension (popup status change,
  * one-click save, edit). Auto-detection from the extension is 'extension_auto'.
+ * 'applyright' = the Applyright plugin logged a submission the user approved.
  */
-export const USER_SOURCES: ReadonlySet<EventSource> = new Set(['manual', 'import', 'share', 'extension']);
+export const USER_SOURCES: ReadonlySet<EventSource> = new Set(['manual', 'import', 'share', 'extension', 'applyright']);
 export const isAutomaticSource = (source: EventSource) => !USER_SOURCES.has(source);
 
 /**

@@ -31,7 +31,7 @@ Applying to forty jobs across LinkedIn, Naukri, Greenhouse, Lever and company po
 
 | | |
 | --- | --- |
-| **Capture** | Android share sheet → quick-add (PWA share target). Chrome extension saves the job page, including the description, and notices when you submit an application. Spreadsheet import with a dry run. |
+| **Capture** | Android share sheet → quick-add (PWA share target). Chrome extension saves the job page, including the description, and notices when you submit an application. [Applyright](https://github.com/Yash-Satankar/applyright) (a Claude plugin) logs every application it submits, with the exact tailored resume, your answers and the JD. Spreadsheet import with a dry run. |
 | **Stay current** | Statuses update from job emails (IMAP, or a forwarding address) and from your applications list on job portals. Every automatic change follows one set of rules: forward only, offers always reviewed, unsure signals wait for you, all undoable. |
 | **Follow up** | One inbox: changes to review, follow-ups due, possible ghosting. Draft follow-up emails and LinkedIn notes; nothing is ever sent for you. |
 | **Prepare** | Per-application prep packs from the job description, your resume and your saved answers: likely questions, where you match, gaps, questions to ask. |

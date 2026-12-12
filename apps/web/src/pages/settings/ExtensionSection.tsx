@@ -15,7 +15,7 @@ export function ExtensionSection() {
   const revoke = useRevokeApiToken();
   const toast = useToast();
   const [pairing, setPairing] = useState(false);
-  const active = (tokens.data ?? []).filter((t) => !t.revokedAt);
+  const active = (tokens.data ?? []).filter((t) => !t.revokedAt && t.kind !== 'applyright');
 
   return (
     <>

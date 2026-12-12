@@ -102,6 +102,7 @@ export const EVENT_SOURCE_LABELS: Record<EventSource, string> = {
   portal: 'Portal sync',
   email: 'Email',
   system: 'System',
+  applyright: 'Applyright',
 };
 
 /** Explains why an automatic change didn't simply apply. */

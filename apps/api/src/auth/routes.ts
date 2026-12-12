@@ -1,13 +1,14 @@
 import { eq } from 'drizzle-orm';
 import { Router, type Request, type Response } from 'express';
 import { rateLimit } from 'express-rate-limit';
+import { API_TOKEN_KINDS } from '@jt/shared';
 import { z } from 'zod';
 import { env } from '../config/env';
 import type { Db } from '../db/client';
 import { users } from '../db/schema';
 import { badRequest, forbidden, HttpError, notFound, parse, unauthorized } from '../lib/http';
 import { MIN_PASSWORD_LENGTH, verifyPassword } from '../lib/password';
-import { requireFeature } from '../config/features';
+import { assertFeature } from '../config/features';
 import { changePassword, resolveSettings } from '../users/service';
 import { requestPasswordReset, resendVerification, resetPassword, setupAdmin, signUp, verifyEmail } from '../accounts/service';
 import { requireAuth, requireSession, sessionCookieName, sessionCookieOptions } from './middleware';
@@ -35,7 +36,7 @@ const signupSchema = credentialsSchema.extend({
 const emailOnlySchema = z.object({ email: z.email().max(254) });
 const tokenSchema = z.object({ token: z.string().trim().min(10).max(200) });
 const resetSchema = tokenSchema.extend({ newPassword: z.string().min(MIN_PASSWORD_LENGTH, `Password must be at least ${MIN_PASSWORD_LENGTH} characters`).max(200) });
-const tokenCreateSchema = z.object({ name: z.string().trim().min(1).max(60) });
+const tokenCreateSchema = z.object({ name: z.string().trim().min(1).max(60), kind: z.enum(API_TOKEN_KINDS).default('extension') });
 const passwordChangeSchema = z.object({
   currentPassword: z.string().min(1).max(200),
   newPassword: z.string().min(MIN_PASSWORD_LENGTH).max(200),
@@ -155,14 +156,16 @@ export function authRouter(db: Db): Router {
     res.json({ revoked });
   });
 
-  // API tokens for the Chrome extension. Managing tokens requires a real session.
+  // API tokens for the Chrome extension and the Applyright plugin. Managing tokens requires a real session.
   router.get('/tokens', requireSession, async (req, res) => {
     res.json({ tokens: await listApiTokens(db, req.auth!.userId) });
   });
 
-  router.post('/tokens', requireSession, requireFeature(db, 'extension'), async (req, res) => {
-    const { name } = parse(tokenCreateSchema, req.body);
-    res.status(201).json({ token: await createApiToken(db, req.auth!.userId, name) });
+  router.post('/tokens', requireSession, async (req, res) => {
+    const { name, kind } = parse(tokenCreateSchema, req.body);
+    // Extension tokens need the extension feature; an Applyright token only reaches its own log endpoint.
+    if (kind === 'extension') await assertFeature(db, req.auth!.userId, 'extension');
+    res.status(201).json({ token: await createApiToken(db, req.auth!.userId, name, kind) });
   });
 
   router.delete('/tokens/:id', requireSession, async (req, res) => {

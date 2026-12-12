@@ -29,10 +29,11 @@ import { expensiveLimiter } from './lib/rate-limits';
 import { demoWriteGuard } from './demo/runtime';
 import { recordError, routePattern } from './lib/error-log';
 import { portalRouter } from './portal/routes';
+import { applyrightRouter } from './integrations/applyright';
 import { privacyPage } from './privacy';
 import { emailsRouter, inboundWebhook } from './email/routes';
 import type { Db } from './db/client';
-import { HttpError, notFound } from './lib/http';
+import { forbidden, HttpError, notFound } from './lib/http';
 import { logger } from './logger';
 
 export function createApp({ db }: { db: Db }) {
@@ -101,10 +102,16 @@ export function createApp({ db }: { db: Db }) {
   });
 
   api.use(authenticate(db));
-  // API tokens exist for the extension only: with the extension off (instance or user), every
-  // token request is refused — except self-revoke, so Disconnect keeps working.
+  // Each token kind reaches only its own endpoints (self-revoke is open to all, so Disconnect
+  // keeps working). Extension tokens: everything but the integrations, and only while the
+  // extension feature is on. Applyright tokens: only the Applyright log endpoint.
   api.use((req, _res, next) => {
     if (req.auth?.via !== 'token' || (req.method === 'POST' && req.path === '/auth/tokens/self/revoke')) return next();
+    const integration = req.path.startsWith('/integrations/');
+    if (req.auth.tokenKind === 'applyright') {
+      return next(req.path.startsWith('/integrations/applyright/') ? undefined : forbidden('An Applyright token can only log applications'));
+    }
+    if (integration) return next(forbidden('Extension tokens cannot use integrations'));
     assertFeature(db, req.auth.userId, 'extension').then(() => next(), next);
   });
   // The public demo is read-only (sign-in, Ask and drafts excepted).
@@ -123,6 +130,7 @@ export function createApp({ db }: { db: Db }) {
   api.use('/portal-sync', requireAuth, portalRouter(db));
   api.use('/emails', requireAuth, emailsRouter(db));
   api.use('/applications', requireAuth, applicationsRouter(db));
+  api.use('/integrations/applyright', requireAuth, applyrightRouter(db));
   api.use('/contacts', requireAuth, requireUserIntent, contactsRouter(db));
   api.use('/answer-library', requireAuth, requireUserIntent, answerLibraryRouter(db));
   api.use('/import', requireAuth, importRouter(db));

@@ -73,6 +73,14 @@ in Settings → AI. Nothing is ever sent to anyone else, and nothing is sent in 
   fills the "To" field when you open the draft in your own mail app. Drafts are never sent from
   the tracker.
 
+## Applyright (optional)
+
+If you connect the Applyright plugin (Settings → Applyright), it sends your tracker what you
+approved and submitted: company, role, job link, job description, the answers you gave and the
+tailored resume (file name, text, keywords matched and gaps). It goes only to the tracker you
+connected, with a token that can only log applications and can be revoked any time. The resume
+versions are part of your data export and are deleted with the application or your account.
+
 ## Disconnecting
 
 **Disconnect** in the popup revokes the pairing token on your tracker and deletes it from the

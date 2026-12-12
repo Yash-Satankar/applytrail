@@ -1,3 +1,4 @@
+import type { ApiTokenKind } from '@jt/shared';
 import { and, desc, eq, gt, isNull, lt, ne } from 'drizzle-orm';
 import { env } from '../config/env';
 import type { Db } from '../db/client';
@@ -53,12 +54,12 @@ export async function deleteExpiredSessions(db: Db) {
   await db.delete(sessions).where(lt(sessions.expiresAt, new Date()));
 }
 
-export async function createApiToken(db: Db, userId: string, name: string) {
+export async function createApiToken(db: Db, userId: string, name: string, kind: ApiTokenKind = 'extension') {
   const token = API_TOKEN_PREFIX + randomToken();
   const [row] = await db
     .insert(apiTokens)
-    .values({ userId, name, tokenHash: sha256(token), tokenPrefix: token.slice(0, 10) })
-    .returning({ id: apiTokens.id, name: apiTokens.name, tokenPrefix: apiTokens.tokenPrefix, createdAt: apiTokens.createdAt });
+    .values({ userId, name, kind, tokenHash: sha256(token), tokenPrefix: token.slice(0, 10) })
+    .returning({ id: apiTokens.id, name: apiTokens.name, kind: apiTokens.kind, tokenPrefix: apiTokens.tokenPrefix, createdAt: apiTokens.createdAt });
   // The raw token is returned exactly once; only its hash is stored.
   return { ...row!, token };
 }
@@ -80,6 +81,7 @@ export function listApiTokens(db: Db, userId: string) {
     .select({
       id: apiTokens.id,
       name: apiTokens.name,
+      kind: apiTokens.kind,
       tokenPrefix: apiTokens.tokenPrefix,
       lastUsedAt: apiTokens.lastUsedAt,
       revokedAt: apiTokens.revokedAt,
