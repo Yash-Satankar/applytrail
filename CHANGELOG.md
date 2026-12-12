@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.1.0 (ApplyTrail)
 
 ### ApplyTrail
 - ShortList (the tracker) and Applyright (the Claude plugin) are now one project, **ApplyTrail**, in one repository. The tracker is at the root, the plugin in `plugin/`; both histories are kept. Install the plugin from the `Yash-Satankar/applytrail` marketplace.
