@@ -7,3 +7,4 @@ jobs/*
 out/*
 !out/.gitkeep
 __pycache__/
+shortlist.json
