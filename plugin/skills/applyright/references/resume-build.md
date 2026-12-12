@@ -1,0 +1,37 @@
+# Building and verifying the tailored resume
+
+This replaces a build script. Claude does these steps itself with the tools available in the session (code execution, or a browser's print-to-PDF), so no code ships with the plugin. Work from `profile.json` and the job config in the user's working folder. Do every check; never skip one because the result "looks right".
+
+## 1. Match keywords
+For each term in the job config's `keywords`:
+- Use the profile's own wording when the term is an alias (node, nodejs -> Node.js; postgres -> PostgreSQL; REST -> REST APIs, and so on). The profile's `aliases` object adds user-specific aliases.
+- If the term (or its canonical form) appears anywhere in `profile.json`, it is **matched** and may be shown in bold.
+- If it does not appear anywhere in the profile, it is a **gap**. Never add it, never bold it, report it to the user.
+- Report coverage as matched / (matched + gaps).
+
+## 2. Assemble the content
+- Headline and summary: the profile's, or the job config's wording (see check 6).
+- Skills: rows in `skill_order`; within a row, matched skills first.
+- Experience: every profile entry, bullets in `bullet_order` (indexes into the profile bullets). Use `bullet_rewrites` only for the indexes given, and only if approved (check 7).
+- Projects: ids in `projects`, with `project_rewrites` text if present and approved.
+- Achievements and education exactly as in the profile. Titles, employers, dates, grades are never changed.
+
+## 3. Render
+Single-column, ATS-safe HTML printed to PDF (headless Chrome or Edge `--print-to-pdf`, or any HTML-to-PDF tool in the session):
+- A4, margins about 0.45 in top/bottom and 0.55 in sides, Arial or Liberation Sans, plain text only (no tables, columns, icons, images or text boxes).
+- Name centred (about 19 pt), headline bold under it, contact lines (from `contact`), then sections in this order: Summary, Skills, Experience, Projects (if any), Achievements (if any), Education.
+- Matched keywords in **bold only**: no highlight colour, no underline. Match whole words, case-insensitively for terms longer than 3 characters and case-sensitively for short ones, and never nest or double-bold.
+- Start at 10 pt body text. If it runs past one page, reduce by 0.2 pt at a time down to 8.6 pt. If it still does not fit, drop the lowest-value project or bullet from the job config and tell the user.
+- Name the file `<Name>_Resume_<Company>.pdf` in the working folder's `out/`, using only letters, digits and underscores.
+
+## 4. Verify (all must pass)
+1. **One page.** Count the pages of the PDF.
+2. **Parser view.** Extract the PDF's text (for example with a PDF text library). Confirm sections appear in the order above on their own lines.
+3. **Contact.** The `contact_check` email and phone fragment appear in the extracted text.
+4. **Vocabulary.** Every word in the headline, summary and every rewrite exists somewhere in `profile.json` (ignore case and trailing punctuation). Any unknown word fails the build: it means a fact or tool was invented. Fix the wording, do not add the word to the profile.
+5. **Numbers.** Every number in the extracted text (counts, percentages, years, amounts) exists in `profile.json`. A new number fails the build.
+6. **Facts untouched.** Titles, employers, dates, education and grades match the profile exactly.
+7. **Rewrites approved.** If the job config contains any `bullet_rewrites` or `project_rewrites`, show the user each original next to its new line. Only when they approve, set `"rewrites_approved": true`. Until then the build is not a PASS and nothing is applied with it.
+
+## 5. Report to the user
+Give: PASS or FAIL with the reason, page count and font size, keywords matched, gaps not claimed, coverage, the rewritten lines (original vs new), and the PDF. Look at the rendered PDF once yourself before reporting.

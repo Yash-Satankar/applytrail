@@ -1,0 +1,18 @@
+{
+  "name": "applyright",
+  "version": "1.2.0",
+  "description": "Tailor your resume to each job truthfully (one page, JD keywords in bold, no invented facts), ATS-check it, then fill applications in the browser with your own saved answers after you approve.",
+  "author": {
+    "name": "Yash Satankar",
+    "url": "https://github.com/Yash-Satankar"
+  },
+  "license": "MIT",
+  "keywords": [
+    "jobs",
+    "resume",
+    "applications",
+    "ats"
+  ],
+  "icon": ".claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://github.com/Yash-Satankar/applyright/blob/main/PRIVACY.md"
+}

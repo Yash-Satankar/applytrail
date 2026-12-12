@@ -1,0 +1,10 @@
+profile.json
+references/answers-bank.md
+references/preferences.md
+references/applied-log.md
+jobs/*
+!jobs/example_*.json
+out/*
+!out/.gitkeep
+__pycache__/
+shortlist.json

@@ -1,0 +1,11 @@
+{
+  "name": "applyright",
+  "owner": {"name": "Yash Satankar", "url": "https://github.com/Yash-Satankar"},
+  "plugins": [
+    {
+      "name": "applyright",
+      "source": "./",
+      "description": "Truthful resume tailoring and guided job applications, set up from your own resume."
+    }
+  ]
+}
