@@ -1,4 +1,4 @@
-# Chrome extension (ShortList)
+# Chrome extension (ApplyTrail)
 
 
 `apps/extension` is an MV3 extension, named in one place (`packages/shared/src/brand.ts`).
@@ -51,19 +51,19 @@ the web app under Settings → Browser extension → Pair a browser, then paste 
 
 ### Install (GitHub Releases, Load unpacked)
 
-Until it's on the Chrome Web Store, the extension is a zip attached to each [GitHub release](https://github.com/Yash-Satankar/shortlist/releases/latest):
+Until it's on the Chrome Web Store, the extension is a zip attached to each [GitHub release](https://github.com/Yash-Satankar/applytrail/releases/latest):
 
-1. Download `shortlist-extension-<version>.zip` from the latest release and unzip it into a folder you'll keep (Chrome loads it from there).
+1. Download `applytrail-extension-<version>.zip` from the latest release and unzip it into a folder you'll keep (Chrome loads it from there).
 2. Open `chrome://extensions`, switch on **Developer mode** (top right), click **Load unpacked** and choose that folder.
-3. Pin ShortList from the puzzle-piece menu. Open it, enter your ShortList's address (Chrome asks to allow that one site), then pair it from Settings → Browser extension in the web app.
+3. Pin ApplyTrail from the puzzle-piece menu. Open it, enter your ApplyTrail's address (Chrome asks to allow that one site), then pair it from Settings → Browser extension in the web app.
 
 To update: download the new zip, replace the folder's contents, and click the reload arrow on the extension's card in `chrome://extensions`. Your pairing and site switches are kept.
 
 ### Building the release zip
 
-- `pnpm --filter @jt/extension release` builds production and writes `apps/extension/release/shortlist-extension-<version>.zip`. It refuses to pack a dev build.
+- `pnpm --filter @jt/extension release` builds production and writes `apps/extension/release/applytrail-extension-<version>.zip`. It refuses to pack a dev build.
 - Public builds have no server built in. For your own copy you can bake one in: `VITE_API_ORIGIN=https://your.server pnpm --filter @jt/extension release`.
-- CI builds the same zip on every push and uploads it as the `shortlist-extension` artifact, after `check:prod` proves no dev-only switch or code is in the build.
+- CI builds the same zip on every push and uploads it as the `applytrail-extension` artifact, after `check:prod` proves no dev-only switch or code is in the build.
 
 ### Chrome Web Store (later)
 

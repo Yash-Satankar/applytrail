@@ -1,6 +1,6 @@
 # Self-hosting
 
-Run your own ShortList: your data stays on your server, and you bring your own AI keys (or none).
+Run your own ApplyTrail: your data stays on your server, and you bring your own AI keys (or none).
 
 ## What you need
 
@@ -10,8 +10,8 @@ Run your own ShortList: your data stays on your server, and you bring your own A
 ## Start it
 
 ```bash
-git clone https://github.com/Yash-Satankar/shortlist.git
-cd shortlist
+git clone https://github.com/Yash-Satankar/applytrail.git
+cd applytrail
 cp .env.example .env
 ```
 

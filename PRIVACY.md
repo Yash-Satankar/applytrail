@@ -1,6 +1,6 @@
-# Privacy: ShortList
+# Privacy: ApplyTrail
 
-The extension connects your browser to **your own** ShortList instance. It has no analytics, no
+The extension connects your browser to **your own** ApplyTrail instance. It has no analytics, no
 third-party servers, and no ads. This page says exactly what it can read, when, and where it goes.
 
 ## What it can access

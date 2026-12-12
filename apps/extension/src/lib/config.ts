@@ -1,5 +1,5 @@
 /**
- * Where the extension talks to. Public builds have no default: you enter your ShortList's address
+ * Where the extension talks to. Public builds have no default: you enter your ApplyTrail's address
  * in the popup (Chrome asks to allow it). A build can bake one in with VITE_API_ORIGIN; dev builds
  * point at localhost.
  */

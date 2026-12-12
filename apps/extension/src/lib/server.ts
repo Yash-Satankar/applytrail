@@ -2,7 +2,7 @@ import { PRODUCT_NAME } from '@jt/shared';
 import { DEFAULT_API_ORIGIN, hasChrome, writeState } from './config';
 
 /**
- * Which ShortList server the extension talks to: you enter its address in the popup (public builds
+ * Which ApplyTrail server the extension talks to: you enter its address in the popup (public builds
  * have none built in). Chrome asks you to allow that one origin (an optional permission), and the
  * server must answer /api/health before it's saved. Change it only while not paired.
  */

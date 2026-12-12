@@ -2,7 +2,7 @@
 
 A separate deployment with fictional data that anyone can open with **Try the demo**. It never touches real data: it has its own database and secrets, it's read-only, and its AI features never call a provider (see [ADR 0010](adr/0010-read-only-demo.md)).
 
-It runs for free: the app on a **Render** free web service, the database on **Neon**'s free Postgres. A free Render service sleeps after about 15 minutes without visits, and waking it takes up to a minute. The website's [demo link](https://yash-satankar.github.io/shortlist/demo.html) shows "Waking up the demo…" and opens it when it's ready, and the app itself keeps retrying with a "Waking up the server" message instead of an error.
+It runs for free: the app on a **Render** free web service, the database on **Neon**'s free Postgres. A free Render service sleeps after about 15 minutes without visits, and waking it takes up to a minute. The website's [demo link](https://yash-satankar.github.io/applytrail/demo.html) shows "Waking up the demo…" and opens it when it's ready, and the app itself keeps retrying with a "Waking up the server" message instead of an error.
 
 ## 1. Neon: the database
 
@@ -13,8 +13,8 @@ That's all on Neon. The app creates its tables on first start, and Neon suspends
 
 ## 2. Render: the app
 
-1. Sign up at [render.com](https://render.com) with GitHub, and allow it access to the `shortlist` repository.
-2. **New → Web Service** → pick the `shortlist` repo. Then:
+1. Sign up at [render.com](https://render.com) with GitHub, and allow it access to the `applytrail` repository.
+2. **New → Web Service** → pick the `applytrail` repo. Then:
    - **Name:** `shortlist-app-demo` (the public demo runs at `https://shortlist-app-demo.onrender.com`; with another name, use the address Render shows you everywhere below)
    - **Region:** Singapore · **Branch:** `main` · **Language/Runtime:** Docker (detected from the Dockerfile)
    - **Instance type:** Free

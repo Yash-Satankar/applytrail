@@ -1,15 +1,22 @@
-# ShortList
+# ApplyTrail
 
-[![CI](https://github.com/Yash-Satankar/shortlist/actions/workflows/ci.yml/badge.svg)](https://github.com/Yash-Satankar/shortlist/actions/workflows/ci.yml)
+[![CI](https://github.com/Yash-Satankar/applytrail/actions/workflows/ci.yml/badge.svg)](https://github.com/Yash-Satankar/applytrail/actions/workflows/ci.yml)
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](LICENSE)
 
-**A free, open-source, self-hostable job tracker that updates itself from your email and job portals.** Built for Indian job seekers (Naukri, LPA, notice period), and works everywhere.
+**A free, open-source job search system: apply right, then track every application automatically.** Built for Indian job seekers (Naukri, LPA, notice period), and works everywhere.
+
+ApplyTrail has two parts that work alone or together:
+
+- **The tracker** (this repo's root): a self-hostable web app, PWA and Chrome extension that updates itself from your email and job portals.
+- **[Applyright](plugin/)** (a Claude plugin, in `plugin/`): tailors your resume to each job truthfully (one page, no invented facts), ATS-checks it and fills the application after you approve. Connected to the tracker, it logs every submission with the exact resume and answers you sent.
+
+> ApplyTrail was formerly two repositories, **ShortList** (the tracker) and **Applyright** (the plugin). Both histories live on here.
 
 Save a job from your phone's share sheet or a browser extension. Your applications then update from job emails and job portals, under rules you can always see and undo. Before each interview you get a prep pack, and you can ask questions about your whole search. Open source and self-hostable; AI is optional and uses your own key.
 
-**[Try the live demo](https://yash-satankar.github.io/shortlist/demo.html)** (fictional data, read-only; it may take a minute to wake up) · **[Website and docs](https://yash-satankar.github.io/shortlist/)** · **[Chrome extension](https://github.com/Yash-Satankar/shortlist/releases/latest)** · **[Self-host it](docs/self-hosting.md)** · **[Free hosting](docs/free-hosting.md)**
+**[Try the live demo](https://yash-satankar.github.io/applytrail/demo.html)** (fictional data, read-only; it may take a minute to wake up) · **[Website and docs](https://yash-satankar.github.io/applytrail/)** · **[Chrome extension](https://github.com/Yash-Satankar/applytrail/releases/latest)** · **[Self-host it](docs/self-hosting.md)** · **[Free hosting](docs/free-hosting.md)**
 
-![ShortList on desktop: the application list and a timeline updated from email and the browser extension](docs/images/desktop.png)
+![ApplyTrail on desktop: the application list and a timeline updated from email and the browser extension](docs/images/desktop.png)
 
 <p>
   <img src="docs/images/phone-list.png" width="24%" alt="Applications list on a phone" />
@@ -31,7 +38,7 @@ Applying to forty jobs across LinkedIn, Naukri, Greenhouse, Lever and company po
 
 | | |
 | --- | --- |
-| **Capture** | Android share sheet → quick-add (PWA share target). Chrome extension saves the job page, including the description, and notices when you submit an application. [Applyright](https://github.com/Yash-Satankar/applyright) (a Claude plugin) logs every application it submits, with the exact tailored resume, your answers and the JD. Spreadsheet import with a dry run. |
+| **Capture** | Android share sheet → quick-add (PWA share target). Chrome extension saves the job page, including the description, and notices when you submit an application. [Applyright](plugin/) (a Claude plugin) logs every application it submits, with the exact tailored resume, your answers and the JD. Spreadsheet import with a dry run. |
 | **Stay current** | Statuses update from job emails (IMAP, or a forwarding address) and from your applications list on job portals. Every automatic change follows one set of rules: forward only, offers always reviewed, unsure signals wait for you, all undoable. |
 | **Follow up** | One inbox: changes to review, follow-ups due, possible ghosting. Draft follow-up emails and LinkedIn notes; nothing is ever sent for you. |
 | **Prepare** | Per-application prep packs from the job description, your resume and your saved answers: likely questions, where you match, gaps, questions to ask. |
@@ -133,6 +140,12 @@ CI ([workflow](.github/workflows/ci.yml)) runs all of it on every push, builds t
 - [ ] Server-side paging and facets for very large lists (over 500 applications).
 - [ ] Billing for the hosted instance.
 
+## Applyright plugin
+
+Install it in Claude: **Plugins → Add → Add marketplace**, paste `Yash-Satankar/applytrail`, then install **applyright**. Setup and full disclosure: [plugin/README.md](plugin/README.md). To log its applications in your tracker: **Settings → Applyright → Connect Applyright**.
+
 ## License
 
-ShortList is free software under the [GNU Affero General Public License v3.0 only](LICENSE) (AGPL-3.0-only). You may use, study, change and share it. If you run a modified version for other people over a network, you must offer them its source code; Settings links to the source of the running version, set by `SOURCE_CODE_URL`.
+ApplyTrail is free software under the [GNU Affero General Public License v3.0 only](LICENSE) (AGPL-3.0-only). You may use, study, change and share it. If you run a modified version for other people over a network, you must offer them its source code; Settings links to the source of the running version, set by `SOURCE_CODE_URL`.
+
+The Applyright plugin in `plugin/` keeps its own [MIT license](plugin/LICENSE).

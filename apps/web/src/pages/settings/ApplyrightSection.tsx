@@ -89,13 +89,13 @@ function ConnectSheet({ open, onClose }: { open: boolean; onClose: () => void })
     <Sheet open={open} onClose={close} title="Connect Applyright">
       {code ? (
         <div className="flex flex-col gap-3 px-4 pb-4">
-          <Field label="ShortList URL">
+          <Field label="ApplyTrail URL">
             <div className="ig pr-0">
-              <input className="num" readOnly value={url} onFocus={(e) => e.currentTarget.select()} aria-label="ShortList URL" />
+              <input className="num" readOnly value={url} onFocus={(e) => e.currentTarget.select()} aria-label="ApplyTrail URL" />
               <IconButton icon="copy" label="Copy URL" onClick={() => copy(url, 'URL')} />
             </div>
           </Field>
-          <Field label="Token" hint="Shown once. Put both in Applyright's shortlist.json in your working folder (never in a public repo), then close this.">
+          <Field label="Token" hint="Shown once. Put both in Applyright's applytrail.json in your working folder (never in a public repo), then close this.">
             <div className="ig pr-0">
               <input className="num" readOnly value={code} onFocus={(e) => e.currentTarget.select()} aria-label="Applyright token" />
               <IconButton icon="copy" label="Copy token" onClick={() => copy(code, 'Token')} />

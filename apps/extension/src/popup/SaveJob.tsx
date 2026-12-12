@@ -244,7 +244,7 @@ export function SaveJob({ job, tabId, pageTitle, origin }: { job: ExtractedJob; 
   );
 }
 
-/** Same look as the web Add form's match row (a button here: it opens ShortList in a tab). */
+/** Same look as the web Add form's match row (a button here: it opens ApplyTrail in a tab). */
 function MatchLink({ match, onOpen }: { match: DuplicateMatch; onOpen: (path: string) => void }) {
   return (
     <button type="button" onClick={() => onOpen(`/applications/${match.id}`)} className="mt-2.5 -ml-1 flex w-full items-center gap-2.5 rounded-[10px] bg-surface-2 px-2.5 py-2 text-left">

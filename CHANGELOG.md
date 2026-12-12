@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### ApplyTrail
+- ShortList (the tracker) and Applyright (the Claude plugin) are now one project, **ApplyTrail**, in one repository. The tracker is at the root, the plugin in `plugin/`; both histories are kept. Install the plugin from the `Yash-Satankar/applytrail` marketplace.
+- The Applyright plugin's connection file is now `applytrail.json` (was `shortlist.json` in the unreleased bridge).
+
 ### Applyright bridge
 - **Log applications from Applyright.** Settings → Applyright creates a token that can only call `POST /api/integrations/applyright/applications`. After you approve and submit an application in Claude, Applyright logs it: company, role, link, JD, the answers you gave and the exact tailored resume (file name, text, keywords matched and gaps).
 - Same posting → same record (no duplicates); a job you saved earlier moves to Applied on the timeline with the source "Applyright".

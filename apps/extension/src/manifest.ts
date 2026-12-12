@@ -5,7 +5,7 @@ import { SITES } from './lib/sites.ts';
 /**
  * MV3 manifest, generated at build time so the name/version come from one place.
  * Permissions are minimal: job sites are *optional* host permissions, granted per site
- * from the popup (nothing is read on any site until you opt in). Your ShortList's own address is
+ * from the popup (nothing is read on any site until you opt in). Your ApplyTrail's own address is
  * required only when a build bakes it in (VITE_API_ORIGIN); otherwise Chrome asks when you enter it.
  */
 export function buildManifest(opts: { version: string; apiOrigin: string; dev: boolean; e2eHosts?: string[] }) {

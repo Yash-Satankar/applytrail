@@ -10,7 +10,7 @@ When you use it, Claude may read your resume, the details you give it, and, if m
 ## Where it goes
 - **Your working folder:** Claude saves your profile, answers, preferences, applied log and tailored resumes in a folder you choose on your own computer or session. You can read, edit or delete them at any time.
 - **Job sites you apply on:** when you approve an application, the details needed for that form are entered on that site. Their own privacy policies apply from that point.
-- **Your ShortList tracker (only if you connect it):** after you approve an application, the company, role, job link, job description, the answers you gave and the tailored resume (file name, text and keyword coverage) are sent to the ShortList server whose URL and token you saved in `shortlist.json`. You choose that server; the author does not run it for you or receive the data. You can switch off sending the resume text, JD or answers in `shortlist.json`, and revoke the token in ShortList.
+- **Your ApplyTrail tracker (only if you connect it):** after you approve an application, the company, role, job link, job description, the answers you gave and the tailored resume (file name, text and keyword coverage) are sent to the ApplyTrail server whose URL and token you saved in `applytrail.json`. You choose that server; the author does not run it for you or receive the data. You can switch off sending the resume text, JD or answers in `applytrail.json`, and revoke the token in ApplyTrail.
 - **Claude and Anthropic:** your conversations with Claude are handled under Anthropic's own terms and privacy policy and your Claude settings, not by this plugin.
 - **Nowhere else.** The plugin does not send data to the author or to any other third party.
 
@@ -24,4 +24,4 @@ Nothing is submitted without your approval. Delete your working folder to remove
 Applyright is not intended for people under 18.
 
 ## Contact
-Questions or concerns: open an issue at https://github.com/Yash-Satankar/applyright/issues
+Questions or concerns: open an issue at https://github.com/Yash-Satankar/applytrail/issues

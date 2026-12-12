@@ -1,6 +1,6 @@
-# Hosting ShortList for free
+# Hosting ApplyTrail for free
 
-ShortList is one Docker image plus Postgres, so it runs comfortably on free tiers. Pick by how you'll use it:
+ApplyTrail is one Docker image plus Postgres, so it runs comfortably on free tiers. Pick by how you'll use it:
 
 | You want | Use | Trade-off |
 | --- | --- | --- |
@@ -11,7 +11,7 @@ Free-tier limits change. Check each provider's current terms before relying on t
 
 ## Option 1: Oracle Cloud Always Free (recommended)
 
-Oracle's Always Free tier includes Arm (Ampere A1) compute that's far more than ShortList needs. ShortList's image and Postgres both run on Arm.
+Oracle's Always Free tier includes Arm (Ampere A1) compute that's far more than ApplyTrail needs. ApplyTrail's image and Postgres both run on Arm.
 
 ### Create the VM
 
@@ -35,8 +35,8 @@ Oracle's Always Free tier includes Arm (Ampere A1) compute that's far more than 
 curl -fsSL https://get.docker.com | sudo sh
 sudo usermod -aG docker $USER && newgrp docker
 
-# ShortList
-git clone https://github.com/Yash-Satankar/shortlist.git && cd shortlist
+# ApplyTrail
+git clone https://github.com/Yash-Satankar/applytrail.git && cd applytrail
 cp .env.example .env
 ```
 
@@ -76,18 +76,18 @@ Because the free web service sleeps, background jobs (email polling, the nightly
 
 Any SMTP provider works. Two with free plans:
 
-- **[Resend](https://resend.com)**: verify your domain, create an API key, then `SMTP_HOST=smtp.resend.com`, `SMTP_PORT=465`, `SMTP_SECURE=true`, `SMTP_USER=resend`, `SMTP_PASSWORD=<API key>`, `MAIL_FROM=ShortList <no-reply@yourdomain>`.
+- **[Resend](https://resend.com)**: verify your domain, create an API key, then `SMTP_HOST=smtp.resend.com`, `SMTP_PORT=465`, `SMTP_SECURE=true`, `SMTP_USER=resend`, `SMTP_PASSWORD=<API key>`, `MAIL_FROM=ApplyTrail <no-reply@yourdomain>`.
 - **[Brevo](https://www.brevo.com)**: SMTP & API → SMTP, then `SMTP_HOST=smtp-relay.brevo.com`, `SMTP_PORT=587`, `SMTP_USER=<your Brevo login>`, `SMTP_PASSWORD=<SMTP key>`, `MAIL_FROM` with a sender address you verified there.
 
 Without SMTP everything still works; "Forgot password" is hidden, and an admin resets passwords from the command line.
 
 ### Job emails coming in: Cloudflare Email Routing
 
-ShortList reads job emails from a dedicated mailbox over IMAP (read-only). With a domain on Cloudflare, **Email Routing** (free) gives you a clean address that forwards there:
+ApplyTrail reads job emails from a dedicated mailbox over IMAP (read-only). With a domain on Cloudflare, **Email Routing** (free) gives you a clean address that forwards there:
 
 1. Create a dedicated Gmail account for job emails, turn on 2-step verification, and create an **app password**.
 2. In Cloudflare: your domain → **Email → Email Routing** → enable, then add a custom address, e.g. `jobs@yourdomain`, forwarding to that Gmail (confirm the verification email it sends).
 3. Use `jobs@yourdomain` when you apply, or set a filter in your main inbox that forwards job emails to it.
 4. In `.env`: `FEATURE_EMAIL_INTAKE=true`, `IMAP_HOST=imap.gmail.com`, `IMAP_USER=<the dedicated Gmail>`, `IMAP_PASSWORD=<app password>`.
 
-ShortList checks the mailbox every 5 minutes (`EMAIL_POLL_CRON`), and Settings → Email updates shows when it last read it.
+ApplyTrail checks the mailbox every 5 minutes (`EMAIL_POLL_CRON`), and Settings → Email updates shows when it last read it.

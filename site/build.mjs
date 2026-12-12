@@ -53,16 +53,16 @@ function page(src, title, body) {
   const nav = NAV.map(([s, label]) => `<a href="${rel(out, target(s))}"${s === src ? ' aria-current="page"' : ''}>${label}</a>`).join('\n');
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>${title} · ShortList</title>
+<title>${title} · ApplyTrail</title>
 <link rel="icon" href="${up}favicon.svg" type="image/svg+xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="${up}styles.css" /></head>
 <body>
-<header class="wrap nav"><a class="brand" href="${up || './'}"><img src="${up}favicon.svg" class="mark" alt="" />ShortList</a><span class="sp"></span>
+<header class="wrap nav"><a class="brand" href="${up || './'}"><img src="${up}favicon.svg" class="mark" alt="" />ApplyTrail</a><span class="sp"></span>
 <a class="link" href="${up}demo.html">Demo</a><a class="link" href="${REPO_URL}">GitHub</a></header>
 <div class="wrap doc"><nav class="toc" aria-label="Docs">${nav}</nav><article class="prose">${body}</article></div>
-<footer><div class="wrap"><span>ShortList · AGPL-3.0</span><a href="${REPO_URL}/blob/main/${src}">Edit this page</a></div></footer>
+<footer><div class="wrap"><span>ApplyTrail · AGPL-3.0</span><a href="${REPO_URL}/blob/main/${src}">Edit this page</a></div></footer>
 </body></html>`;
 }
 
@@ -84,7 +84,7 @@ function render(src) {
     return baseLink({ ...token, href });
   };
   const html = marked.parse(md, { renderer, gfm: true });
-  const title = /^#\s+(.+)$/m.exec(md)?.[1]?.replace(/[`*]/g, '') ?? 'ShortList';
+  const title = /^#\s+(.+)$/m.exec(md)?.[1]?.replace(/[`*]/g, '') ?? 'ApplyTrail';
   return { out, html: page(src, title, html) };
 }
 

@@ -17,7 +17,7 @@ Files in the working folder:
 - `jobs/<company>.json`: one tailoring config per job (copy `<skill folder>/jobs/example_node_backend.json`).
 - `<skill folder>/references/resume-build.md`: how to render and verify the PDF. Claude follows it itself with the tools in the session (code execution or a browser's print-to-PDF); no script is shipped.
 - `out/`: generated PDFs.
-- `shortlist.json` (optional): URL and token for logging applications to the user's [ShortList](https://github.com/Yash-Satankar/shortlist) tracker. Holds a secret; git-ignored. See `<skill folder>/references/shortlist-sync.md`.
+- `applytrail.json` (optional): URL and token for logging applications to the user's [ApplyTrail](https://github.com/Yash-Satankar/applytrail) tracker. Holds a secret; git-ignored. See `<skill folder>/references/applytrail-sync.md`.
 
 ## Onboarding (first run only, when `profile.json` does not exist)
 1. **Gather facts.** Ask for the user's current resume (PDF/DOCX) and read it. If you have memory tools or past-chat tools, also read what the user has already told you about their career, targets and preferences, and use it to pre-fill. Treat the resume and what they confirm as the only sources of truth.
@@ -25,7 +25,7 @@ Files in the working folder:
 3. **Draft `references/answers-bank.md` and `references/preferences.md`** from the templates. Anything you cannot find, ask. Compensation, notice period, demographic answers and years-per-skill are the user's to state; never guess them. Mark uncertain items CONFIRM.
 4. **Show everything and get explicit confirmation** line by line before saving. These files hold personal data: keep them local, never print them into public places, never commit them (see `.gitignore`).
 5. Copy the example job config into `jobs/`, adjust its project ids and skills to the new profile, and do one test build to confirm PDF rendering works in this session.
-6. **Optional: connect ShortList.** Ask once whether they use ShortList (an open-source job tracker). If yes, follow the setup in `references/shortlist-sync.md`. If no, skip it; nothing else changes.
+6. **Optional: connect ApplyTrail.** Ask once whether they use ApplyTrail (an open-source job tracker). If yes, follow the setup in `references/applytrail-sync.md`. If no, skip it; nothing else changes.
 
 ## Steps per job
 0. **Duplicate check.** Read `references/applied-log.md`. If the company+role (or the same company within 3 months) is listed, skip. Some portals (Lever) block re-applying for 3 months and only say so at submit.
@@ -43,7 +43,7 @@ Files in the working folder:
 6b. **Resume upload.** Some browser tools cannot open a file picker. If so, save the PDF where the user can reach it, fill every other field, ask them to click the attach button and pick the named file, and verify the file name shows before submitting.
 7. **Stop and hand over** at CAPTCHAs, logins that need the user's password, OTPs, or if a site freezes. Never create accounts without their yes, never type passwords yourself.
 8. **Log** every submitted or skipped job as one line in `references/applied-log.md` (date, company, role, portal, resume file, status or skip reason), right after each submit.
-8b. **ShortList sync** (only if `shortlist.json` exists): right after logging a submitted job, send it to ShortList as described in `references/shortlist-sync.md`: the JD, the answers actually entered, and the exact resume PDF's file name, text and keyword coverage. Never let a failed sync block or undo the application; queue it and tell the user. At the start of each run, retry anything left in `out/shortlist-pending.jsonl`.
+8b. **ApplyTrail sync** (only if `applytrail.json` exists): right after logging a submitted job, send it to ApplyTrail as described in `references/applytrail-sync.md`: the JD, the answers actually entered, and the exact resume PDF's file name, text and keyword coverage. Never let a failed sync block or undo the application; queue it and tell the user. At the start of each run, retry anything left in `out/applytrail-pending.jsonl`.
 
 ## Portal notes
 - **Lever/Ashby/Greenhouse:** set fields with native setters plus input/change events, verify values, upload via the user, submit.
@@ -56,4 +56,4 @@ Files in the working folder:
 - Titles stay exactly as on the user's official letters. Never retitle roles or change dates, metrics or grades.
 - Honest gaps beat fake keywords: if the JD wants a tool the user has not used, leave it out and mention the gap.
 - Quality over volume: roughly 10-15 well-matched applications a day, never mass-apply.
-- Personal files (`profile.json`, `references/*.md`, `jobs/*`, `out/*`, `shortlist.json`) stay private and are never uploaded anywhere without the user's say-so. The only exception they opt into is ShortList sync to the tracker they connected. Never print the ShortList token.
+- Personal files (`profile.json`, `references/*.md`, `jobs/*`, `out/*`, `applytrail.json`) stay private and are never uploaded anywhere without the user's say-so. The only exception they opt into is ApplyTrail sync to the tracker they connected. Never print the ApplyTrail token.

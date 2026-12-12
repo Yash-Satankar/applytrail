@@ -1,8 +1,0 @@
-{
-  "_comment": "Optional. Copy to shortlist.json in your WORKING folder (not the plugin folder). Get the URL and token from ShortList: Settings -> Applyright -> Connect Applyright. This file holds a secret: never commit or share it.",
-  "url": "https://your-shortlist.example.com",
-  "token": "jt_paste_the_token_here",
-  "send_resume_text": true,
-  "send_jd": true,
-  "send_answers": true
-}

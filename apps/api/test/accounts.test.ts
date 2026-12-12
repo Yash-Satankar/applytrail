@@ -24,7 +24,7 @@ const setEnv = (patch: Record<string, string | undefined>) => {
   resetEnvCache();
   app = createApp({ db });
 };
-const MAIL = { SMTP_HOST: 'smtp.example.com', MAIL_FROM: 'ShortList <no-reply@example.com>' };
+const MAIL = { SMTP_HOST: 'smtp.example.com', MAIL_FROM: 'ApplyTrail <no-reply@example.com>' };
 const post = (path: string, body: unknown, agent: ReturnType<typeof request.agent> | null = null) => (agent ?? request(app)).post(path).set('Origin', ORIGIN).send(body as object);
 const linkToken = (m: OutgoingMail) => /token=([A-Za-z0-9_-]+)/.exec(m.text)![1]!;
 
