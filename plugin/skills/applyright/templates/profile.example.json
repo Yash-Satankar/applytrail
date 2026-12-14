@@ -1,16 +1,46 @@
 {
   "name": "ALEX SHARMA",
+  "primary_role": "Backend Developer (Node.js)",
   "headline": "Backend Developer (Node.js) · 3 Years",
   "contact": [
     "Pune, India · Open to remote / relocation · +91 90000 00000 · alex.sharma@example.com",
     "linkedin.com/in/alexsharma · github.com/alexsharma"
   ],
-  "contact_check": {"email": "alex.sharma@example.com", "phone": "90000 00000"},
+  "contact_check": {
+    "email": "alex.sharma@example.com",
+    "phone": "90000 00000"
+  },
   "summary": "3 years building production backends: Node.js/Express REST APIs, PostgreSQL schema design and secure auth (JWT/RBAC). Immediately available.",
   "skills": [
-    ["Backend", ["Node.js", "Express.js", "TypeScript", "REST APIs", "API design"]],
-    ["Databases", ["PostgreSQL", "Redis", "schema design", "query optimisation"]],
-    ["Security & Tools", ["JWT", "RBAC", "Git", "Postman", "Agile/Scrum"]]
+    [
+      "Backend",
+      [
+        "Node.js",
+        "Express.js",
+        "TypeScript",
+        "REST APIs",
+        "API design"
+      ]
+    ],
+    [
+      "Databases",
+      [
+        "PostgreSQL",
+        "Redis",
+        "schema design",
+        "query optimisation"
+      ]
+    ],
+    [
+      "Security & Tools",
+      [
+        "JWT",
+        "RBAC",
+        "Git",
+        "Postman",
+        "Agile/Scrum"
+      ]
+    ]
   ],
   "experience": [
     {
@@ -19,16 +49,32 @@
       "dates": "Jan 2023 – Present",
       "org": "Acme Technologies Pvt Ltd",
       "bullets": [
-        "Built 40+ REST APIs in Node.js/Express for an order-management platform used by 5,000 users.",
+        "Owned the Node.js/Express backend of an order-management platform used by 5,000 users and 30 retail clients: 40+ REST APIs on PostgreSQL.",
         "Cut average API latency by 35% through query optimisation and Redis caching.",
         "Implemented JWT auth and RBAC across all endpoints."
       ]
     }
   ],
   "projects": [
-    {"id": "tracker", "text": "Expense Tracker (Node.js, PostgreSQL, React): personal finance app with CSV import and monthly reports."}
+    {
+      "id": "tracker",
+      "text": "Expense Tracker (Node.js, PostgreSQL, React): personal finance app with CSV import and monthly reports."
+    },
+    {
+      "id": "oss_contrib",
+      "text": "Open-source contribution (extending an existing project): added CSV export and tests to a community budgeting app.",
+      "built_on_others_code": true
+    }
   ],
-  "achievements": ["Smart India Hackathon 2022, national finalist"],
-  "education": {"degree": "B.Tech", "school": "Example Institute of Technology, Pune · CGPA 8.2", "year": "2022"},
-  "aliases": {"pg": "PostgreSQL"}
+  "achievements": [
+    "Smart India Hackathon 2022, national finalist"
+  ],
+  "education": {
+    "degree": "B.Tech",
+    "school": "Example Institute of Technology, Pune · CGPA 8.2",
+    "year": "2022"
+  },
+  "aliases": {
+    "pg": "PostgreSQL"
+  }
 }

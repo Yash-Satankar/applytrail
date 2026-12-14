@@ -21,7 +21,7 @@ Single-column, ATS-safe HTML printed to PDF (headless Chrome or Edge `--print-to
 - A4, margins about 0.45 in top/bottom and 0.55 in sides, Arial or Liberation Sans, plain text only (no tables, columns, icons, images or text boxes).
 - Name centred (about 19 pt), headline bold under it, contact lines (from `contact`), then sections in this order: Summary, Skills, Experience, Projects (if any), Achievements (if any), Education.
 - Matched keywords in **bold only**: no highlight colour, no underline. Match whole words, case-insensitively for terms longer than 3 characters and case-sensitively for short ones, and never nest or double-bold.
-- Start at 10 pt body text. If it runs past one page, reduce by 0.2 pt at a time down to 8.6 pt. If it still does not fit, drop the lowest-value project or bullet from the job config and tell the user.
+- Start at 10 pt body text. If it runs past one page, reduce by 0.2 pt at a time down to 9.4 pt. If it still does not fit, drop the lowest-value project or bullet from the job config and tell the user. Go below 9.4 pt (never below 8.6 pt) only if the user asks for it.
 - Name the file `<Name>_Resume_<Company>.pdf` in the working folder's `out/`, using only letters, digits and underscores.
 
 ## 4. Verify (all must pass)
@@ -33,5 +33,13 @@ Single-column, ATS-safe HTML printed to PDF (headless Chrome or Edge `--print-to
 6. **Facts untouched.** Titles, employers, dates, education and grades match the profile exactly.
 7. **Rewrites approved.** If the job config contains any `bullet_rewrites` or `project_rewrites`, show the user each original next to its new line. Only when they approve, set `"rewrites_approved": true`. Until then the build is not a PASS and nothing is applied with it.
 
+## 4b. Quality warnings (do not block the build; report them)
+From `resume-review.md`, flag in the report:
+- a tool in the headline or summary that appears in no experience bullet (only in projects);
+- the most recent role with no number in any of its bullets while an older role has one;
+- unprovable negatives in bullets ("zero …", "no unauthorised …", "no downtime");
+- a skills row longer than about 8 items, or a vendor-specific term (such as PL/SQL) the profile does not tie to that vendor;
+- a project marked in the profile as built on someone else's code whose text does not say so.
+
 ## 5. Report to the user
-Give: PASS or FAIL with the reason, page count and font size, keywords matched, gaps not claimed, coverage, the rewritten lines (original vs new), and the PDF. Look at the rendered PDF once yourself before reporting.
+Give: PASS or FAIL with the reason, page count and font size, quality warnings, keywords matched, gaps not claimed, coverage, the rewritten lines (original vs new), and the PDF. Look at the rendered PDF once yourself before reporting.

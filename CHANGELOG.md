@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+### Applyright 1.3.0
+- **Recruiter-style resume review** (`references/resume-review.md`): checks for a clear single identity, headline skills that only appear in side projects, unprovable claims ("zero incidents"), leadership phrasing that undersells, a latest role without results, unexplained gaps, an overlong skills list, missing baseline skills (CI/CD, cloud, containers, tests) and projects built on others' code. It runs at onboarding, every couple of weeks, and whenever the user shares feedback.
+- **Feedback flow:** resume feedback is discussed first, mapped to the checklist, and only applied after the user answers and approves the changed lines; the old profile is backed up.
+- **Onboarding asks what recruiters ask:** primary role, outcome numbers for the latest role, team size and leadership scope, where each headline skill was used, the exact CI/cloud/test tools used, and one-line reasons for gaps and short stints.
+- **Build report** now lists non-blocking quality warnings; the font floor before dropping content is 9.4 pt (was 8.6 pt).
+- `profile.example.json` gains `primary_role` and a `built_on_others_code` flag for projects.
+
 ## 1.1.0 (ApplyTrail)
 
 ### ApplyTrail
