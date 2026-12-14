@@ -14,6 +14,7 @@ Files in the working folder:
 - `references/answers-bank.md`: your standard form answers (template in `templates/`).
 - `references/preferences.md`: roles, experience band, locations and your hard skips (template in `templates/`).
 - `references/applied-log.md`: one line per application or skip.
+- `references/profiles.md`: every job-portal profile the user has, the headline it shows and when it was last synced with `profile.json`.
 - `references/targets.md`: where to aim: company-type tiers, named target companies, what to deprioritise and recurring gaps (template in `templates/targets.template.md`).
 - `jobs/<company>.json`: one tailoring config per job (copy `<skill folder>/jobs/example_node_backend.json`).
 - `<skill folder>/references/job-discovery.md`: finding live roles (ATS job-board APIs first), scoring fit and keeping `targets.md` current.
@@ -45,12 +46,19 @@ Files in the working folder:
    - **Rewriting** (optional): `bullet_rewrites` `{"<experience id>": {"<bullet index>": "text"}}` and `project_rewrites` `{"<project id>": "text"}` may reword lines to echo the JD and lead with its priorities. Rewrites may only use facts, tools and numbers already in `profile.json` (verification fails on any unknown word or number). Show the user each original vs new line and set `"rewrites_approved": true` only after they approve; until then the build is not a PASS.
    - `skill_order`, `bullet_order` (indexes), `projects` (ids) pick what is most relevant.
 4. **Build and verify:** follow `references/resume-build.md` exactly: a single-page A4 PDF with JD keywords in bold (no highlight colour), then every check there (one page, sections in order, email/phone extract, no unknown words, no numbers outside the profile, facts untouched, rewrites approved). If any check fails, fix the config and rebuild. Look at the PDF once.
+4c. **Hiring-manager pass.** Before showing it, read the PDF as the hiring manager for this role would, in about ten seconds: what kind of developer is this, does the headline match the bullets, would any line raise doubt or an awkward interview question, and does it match the user's canonical identity and portal profiles (see "Consistency everywhere")? Fix what you can from the profile; report the rest.
 5. **Show the user** (batches are fine): job summary, resume PDF, keyword coverage and gaps, the answers you will give. Wait for approval. Submitting is irreversible.
 6. **Apply** with browser tools. Prefer the company's own career page and Greenhouse/Lever/Ashby/Workable. Upload the tailored PDF. Fill from `references/answers-bank.md`; ask about CONFIRM items and anything not in the bank. Never answer salary or experience questions with invented numbers.
 6b. **Resume upload.** Some browser tools cannot open a file picker. If so, save the PDF where the user can reach it, fill every other field, ask them to click the attach button and pick the named file, and verify the file name shows before submitting.
 7. **Stop and hand over** at CAPTCHAs, logins that need the user's password, OTPs, or if a site freezes. Never create accounts without their yes, never type passwords yourself.
 8. **Log** every submitted or skipped job as one line in `references/applied-log.md` (date, company, role, portal, resume file, status or skip reason), right after each submit.
 8b. **ApplyTrail sync** (only if `applytrail.json` exists): right after logging a submitted job, send it to ApplyTrail as described in `references/applytrail-sync.md`: the JD, the answers actually entered, and the exact resume PDF's file name, text and keyword coverage. Never let a failed sync block or undo the application; queue it and tell the user. At the start of each run, retry anything left in `out/applytrail-pending.jsonl`.
+
+## Consistency everywhere
+Hiring managers cross-check the resume, LinkedIn and the job-portal profile. A mismatched title or date reads as a red flag.
+- `profile.json` holds the canonical identity: `primary_role`, default headline and summary, official job titles and exact dates. Every resume, portal profile and form answer uses these, worded the same way. Tailoring may reorder emphasis, never change titles, dates or the core role.
+- Keep `references/profiles.md` in the working folder: one line per place the user has a profile (LinkedIn, Naukri, Wellfound, Cutshort, Instahyre and so on) with its URL, the headline it shows and when it was last synced. When the master profile changes, list which portal profiles now differ and what to update; update them only with the user's go-ahead, or hand the user the exact text.
+- Before each application, check that the resume going out matches the profile on that portal (Naukri and LinkedIn Easy Apply send the portal profile, not the tailored PDF).
 
 ## Filling forms accurately
 - **One tab per application.** Never navigate a tab that holds an unsubmitted, filled form; open a new tab. Some browsers reuse tabs, so check the tab list before opening.

@@ -16,6 +16,13 @@ Prefer the employers' own applicant-tracking systems over job boards. They are c
 - **Ashby**: `https://api.ashbyhq.com/posting-api/job-board/<org>?includeCompensation=true` (the response includes the description and often the pay band).
 Probe many board names in one script, keep the ones that return jobs, and filter by location (the user's cities, "remote" plus their country), title (their roles) and seniority (drop staff, principal, lead, manager, director, and "senior" when it means more years than their band). Then read the full description of each survivor and pull out the years asked, the must-have stack and the work mode.
 
+Platforms, best return first for most mid-level developers (adjust in `targets.md`):
+- **Startup platforms where founders read profiles**: Wellfound (filter to actively hiring and fast responders), Cutshort (prefer roles with a named poster, then message them), YC Work at a Startup (filter by stack and remote in the user's country).
+- **Recruiter-matched platforms** (Weekday, Instahyre, Hirist and similar): recruiters source from the profile, so keeping it current matters more than applying.
+- **LinkedIn**: hiring posts and referrals; message engineers at target companies, not only recruiters.
+- **Mass boards** (Naukri, Indeed): best for services firms and local roles; refresh the profile every few days.
+- **Careers pages of named target companies**: check on a fixed rhythm (for example weekly).
+
 Other sources:
 - **Company careers sites** with a JSON search API (many have one behind the page; look at the page's network requests). Page through with different sort orders if a single sort caps the results.
 - **Job boards** (LinkedIn, Naukri, Indeed and others): good for local and small companies. Treat every listing as possibly stale or reposted ("aggregated from external source"); confirm on the employer's own page before tailoring.

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Applyright 1.5.0
+- **Hiring-manager pass** before every resume is shown: what kind of developer it reads as in ten seconds, whether the headline matches the bullets, lines that invite doubt, and consistency with the user's canonical identity.
+- **Consistency everywhere:** `profile.json` is the single source for role, headline, titles and dates; a new `profiles.md` (template included) tracks every job-portal profile and when it was last synced, and lists what to update when the master changes.
+- **Where to apply:** platform guidance in job discovery (startup platforms where founders read profiles first, recruiter-matched platforms, LinkedIn outreach, mass boards for services and local roles) and a platforms table in the targets template.
+
 ### Applyright 1.4.0
 - **Job discovery** (`references/job-discovery.md`): finds live roles from employers' own job boards first (Greenhouse, Lever and Ashby public APIs, careers-site search), filters by location, title and seniority, reads each description for years and must-have stack, and presents a ranked short list with a rough chance (high / medium / stretch) before tailoring.
 - **Targets file** (`templates/targets.template.md`, kept as `references/targets.md`): company-type tiers, named target companies with gaps, what to deprioritise, recurring gaps and pay context, updated after each search.

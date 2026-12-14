@@ -19,6 +19,11 @@ Kept in the working folder as `references/targets.md`. Update it after each sear
 |---|---|---|---|---|---|---|
 | | | | | | | |
 
+## Where to apply (platforms)
+| Platform | Best for | How to use it |
+|---|---|---|
+| e.g. Wellfound | startups hiring directly | full profile with GitHub and live products; filter to actively hiring |
+
 ## Deprioritise (and why)
 - e.g. Java-first consultancies: Java/Spring hard filter
 - e.g. senior-only roles asking 5-10 years
