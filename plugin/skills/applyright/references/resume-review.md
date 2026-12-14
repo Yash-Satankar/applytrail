@@ -52,7 +52,10 @@ Report each finding as **what a recruiter will think**, **why**, and **what fact
 - Keep the three or four projects most relevant to the target roles, each with a live link, repo or metric.
 - Projects built on someone else's code must say so ("extending", "contributing to"). Interviewers check repo history.
 
-## 10. Layout and readability
+## 10. Contact line
+- Name the cities the user will move to ("Open to remote or relocation to Pune / Bengaluru / Hyderabad") instead of a generic "open to relocation". Recruiters filter by location. Only list cities the user confirms.
+
+## 11. Layout and readability
 - One page, body text at least 9.4 pt where possible. If the build has to go below that, drop the lowest-value bullet or project instead and tell the user.
 - A parser only reads text: check that the extracted text (resume-build.md, check 2) reads in a sensible order and that nothing important sits in the header alone.
 

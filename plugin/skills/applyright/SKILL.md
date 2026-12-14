@@ -14,7 +14,9 @@ Files in the working folder:
 - `references/answers-bank.md`: your standard form answers (template in `templates/`).
 - `references/preferences.md`: roles, experience band, locations and your hard skips (template in `templates/`).
 - `references/applied-log.md`: one line per application or skip.
+- `references/targets.md`: where to aim: company-type tiers, named target companies, what to deprioritise and recurring gaps (template in `templates/targets.template.md`).
 - `jobs/<company>.json`: one tailoring config per job (copy `<skill folder>/jobs/example_node_backend.json`).
+- `<skill folder>/references/job-discovery.md`: finding live roles (ATS job-board APIs first), scoring fit and keeping `targets.md` current.
 - `<skill folder>/references/resume-review.md`: a recruiter-style review of the profile (identity, claims, results, gaps, skills list).
 - `<skill folder>/references/resume-build.md`: how to render and verify the PDF. Claude follows it itself with the tools in the session (code execution or a browser's print-to-PDF); no script is shipped.
 - `out/`: generated PDFs.
@@ -25,6 +27,7 @@ Files in the working folder:
 2. **Draft `profile.json`** from `templates/profile.example.json`. Keep wording from the resume; do not embellish. Set `contact_check` (email, a phone fragment) so the ATS check can verify them. Use official job titles exactly as on their offer/relieving letters.
 3. **Draft `references/answers-bank.md` and `references/preferences.md`** from the templates. Anything you cannot find, ask. Compensation, notice period, demographic answers and years-per-skill are the user's to state; never guess them. Mark uncertain items CONFIRM.
 3b. **Ask what a recruiter will ask.** Before saving, ask: the one role they want to be known for (`primary_role`); outcome numbers for their most recent role (users, clients, scale, delivery); team size and their part in any leadership claim; where they used each tool they want in the headline (job or only projects); which CI/CD tool, cloud services, container and test tools they have actually used; and a one-line reason for every gap over two months and every stint under a year (into `answers-bank.md`). Record only what they confirm.
+3b2. **Draft `references/targets.md`** from the template with the user: which company types read their resume, named companies, what to skip.
 3c. **Review it.** Run `references/resume-review.md` on the draft and discuss the findings with the user before saving.
 4. **Show everything and get explicit confirmation** line by line before saving. These files hold personal data: keep them local, never print them into public places, never commit them (see `.gitignore`).
 5. Copy the example job config into `jobs/`, adjust its project ids and skills to the new profile, and do one test build to confirm PDF rendering works in this session.
@@ -34,7 +37,8 @@ Files in the working folder:
 0. **Duplicate check.** Read `references/applied-log.md`. If the company+role (or the same company within 3 months) is listed, skip. Some portals (Lever) block re-applying for 3 months and only say so at submit.
 1. **Read the JD** (open the URL, keep the full text). Extract role, must-haves, nice-to-haves, experience asked, location/work mode, salary if shown.
 1b. **Live check.** Open the company's own apply link (not just the job-board listing) and confirm the posting and form load. Aggregators list stale postings; skip dead links.
-2. **Fit gate.** Apply `references/preferences.md`: skip and say why if the role breaks a hard skip, asks for more than the user's experience band, is "remote" but really on-site, or needs a stack/domain the user has not used. Otherwise continue.
+0b. **Searching instead of one posting?** When the user asks you to find roles, follow `references/job-discovery.md`: discover live roles from the employers' own job boards, score them, present a ranked short list, then run the steps below for each approved role.
+2. **Fit gate.** Apply `references/preferences.md`: skip and say why if the role breaks a hard skip, asks for more than the user's experience band, is "remote" but really on-site, or needs a stack/domain the user has not used. Also weigh the company tier from `references/targets.md` and the scoring in `job-discovery.md`; say the rough chance (high / medium / stretch). Otherwise continue.
 3. **Write `jobs/<company>.json`** (copy the example):
    - `keywords`: JD terms. Terms not in `profile.json` are reported as gaps and are never added or bolded.
    - `headline`, `summary` (optional): reuse profile wording; reorder emphasis only. Do not add skills, tools, numbers, employers, titles or dates.
@@ -48,13 +52,25 @@ Files in the working folder:
 8. **Log** every submitted or skipped job as one line in `references/applied-log.md` (date, company, role, portal, resume file, status or skip reason), right after each submit.
 8b. **ApplyTrail sync** (only if `applytrail.json` exists): right after logging a submitted job, send it to ApplyTrail as described in `references/applytrail-sync.md`: the JD, the answers actually entered, and the exact resume PDF's file name, text and keyword coverage. Never let a failed sync block or undo the application; queue it and tell the user. At the start of each run, retry anything left in `out/applytrail-pending.jsonl`.
 
+## Filling forms accurately
+- **One tab per application.** Never navigate a tab that holds an unsubmitted, filled form; open a new tab. Some browsers reuse tabs, so check the tab list before opening.
+- **Read the limits first.** Before typing into a field, read its `maxlength`, `required` and validation messages. Fit answers to the limit instead of discovering "too long" errors after submit.
+- **Verify after filling.** Re-read every field's value (and the selected option in custom dropdowns) before handing over. Some frameworks drop values set by script; retype those with real key presses.
+- **Own-words rules.** If a form says answers must be the applicant's own words, or that AI-written content disqualifies, fill only factual fields. The user writes the free-text answers; paste them exactly as written. Never write a draft for them to reword, never "humanise" text, and never tick the own-words pledge for text you wrote.
+- **Consents and declarations** (privacy notices, certifications, "information is correct", marketing opt-ins): tick only with the user's explicit yes for that form.
+- **Questions not in the answers bank**: ask. For combined questions ("years of React and Next.js") answer each part honestly ("3 years React; Next.js under 1 year") rather than one inflated number.
+- **Expected pay** when a posting shows only a ceiling: use the user's own rule or ask; never pick the ceiling yourself.
+- **Email applications** (when a posting asks for one): draft it from the profile with the tailored PDF attached and send only after the user approves the text and recipient.
+
 ## When the user shares resume feedback
 Feedback from a friend, recruiter or resume parser: do not edit anything yet. Map each point to `references/resume-review.md`, say where you agree, where you would push back (for example retitling a job against the official letters) and which facts you need from the user. Change `profile.json` only after they answer and approve the new lines, keep a dated backup of the old profile, then rebuild the default resume.
 
 ## Portal notes
 - **Lever/Ashby/Greenhouse:** set fields with native setters plus input/change events, verify values, upload via the user, submit.
-- **LinkedIn Easy Apply:** contact info is prefilled; check prefilled numeric answers against the answers bank (LinkedIn can prefill wrong years), untick "Follow company", leave "top choice" unticked. Read each JD first; the search list shows only titles.
-- **Naukri:** needs the user's login and uses the profile resume. "Apply on company site" may open no tab you can follow, so do not claim success; confirm it landed.
+- **LinkedIn Easy Apply:** contact info is prefilled; check prefilled numeric answers against the answers bank (LinkedIn can prefill wrong years), untick "Follow company", leave "top choice" unticked (marks are limited each month: save them for direct employers the user really wants, not recruiters or hiring platforms). Read each JD first; the search list shows only titles.
+- **Hiring platforms and recruiters** (posts "for one of our clients"): say so to the user; the client is unknown and the application goes into the platform's pool.
+- **Naukri:** needs the user's login and uses the profile resume (no per-job PDF), so keep that resume current. Its apply chatbot asks screening questions one by one: answer from the answers bank, honestly per part. Listings marked as aggregated from an external source only link out; check the employer's page. "Apply on company site" may open no tab you can follow, so do not claim success; confirm it landed.
+- **Browser access:** if the browser in use cannot open a job site (site access or a block), say so once and continue in another available browser, or ask the user. Do not retry the same blocked call.
 - **Job aggregators (Surely Remote, etc.):** go through the company apply link, then the live check.
 - **Cutshort / Instahyre style inboxes:** questionnaires are answered per thread; answer only what the answers bank supports and leave open-ended or recording questions to the user.
 

@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Applyright 1.4.0
+- **Job discovery** (`references/job-discovery.md`): finds live roles from employers' own job boards first (Greenhouse, Lever and Ashby public APIs, careers-site search), filters by location, title and seniority, reads each description for years and must-have stack, and presents a ranked short list with a rough chance (high / medium / stretch) before tailoring.
+- **Targets file** (`templates/targets.template.md`, kept as `references/targets.md`): company-type tiers, named target companies with gaps, what to deprioritise, recurring gaps and pay context, updated after each search.
+- **Filling forms accurately:** one tab per application, read field limits before typing, verify values after filling, own-words policies respected (the user writes those answers; no "humanised" drafts), consents only with an explicit yes, honest per-part answers to combined questions, email applications only after approval.
+- Portal notes for hiring platforms, LinkedIn top-choice marks, Naukri's apply chatbot and aggregated listings, and blocked browser access.
+- Resume review: name relocation cities in the contact line.
+
 ### Applyright 1.3.0
 - **Recruiter-style resume review** (`references/resume-review.md`): checks for a clear single identity, headline skills that only appear in side projects, unprovable claims ("zero incidents"), leadership phrasing that undersells, a latest role without results, unexplained gaps, an overlong skills list, missing baseline skills (CI/CD, cloud, containers, tests) and projects built on others' code. It runs at onboarding, every couple of weeks, and whenever the user shares feedback.
 - **Feedback flow:** resume feedback is discussed first, mapped to the checklist, and only applied after the user answers and approves the changed lines; the old profile is backed up.
