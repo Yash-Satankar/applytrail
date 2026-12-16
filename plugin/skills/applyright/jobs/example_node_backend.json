@@ -1,6 +1,7 @@
 {
   "company": "ExampleCo",
   "role": "Node.js Backend Developer",
+  "fit": {"tier": 2, "score": 71, "band": "high", "main_gap": "Kafka"},
   "keywords": ["Node.js", "Express.js", "REST APIs", "PostgreSQL", "Redis", "JWT", "RBAC", "TypeScript", "Docker", "AWS", "Kafka"],
   "headline": "Backend Developer (Node.js) · 3 Years",
   "summary": "3 years building production backends: Node.js/Express REST APIs, PostgreSQL schema design, Redis caching and secure auth (JWT/RBAC). Immediately available.",

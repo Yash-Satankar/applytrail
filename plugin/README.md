@@ -4,7 +4,9 @@ A Claude skill that applies to jobs for you the careful way: it reads the job de
 
 ## What it does
 - Tailors from a locked `profile.json` built from your real resume. It can reorder and re-emphasise, and it can reword bullets, but only using facts and numbers already in your profile. Anything else fails the build.
+- Scores each role first (company type, stack, years, location) and spends effort on the ones likely to reply; low-odds roles are skipped with a reason.
 - Reports keyword gaps honestly instead of stuffing in tools you have not used.
+- Reads every tailored resume as the hiring manager would and keeps your title, dates and location line identical across the resume, form answers and job-portal profiles.
 - Checks the PDF the way an ATS parses it: one page, sections in order, email and phone extractable.
 - Applies through Claude's browser tools. It stops for CAPTCHAs, passwords and OTPs and never submits without your yes.
 

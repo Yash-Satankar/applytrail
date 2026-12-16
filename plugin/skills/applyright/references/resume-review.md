@@ -53,7 +53,8 @@ Report each finding as **what a recruiter will think**, **why**, and **what fact
 - Projects built on someone else's code must say so ("extending", "contributing to"). Interviewers check repo history.
 
 ## 10. Contact line
-- Name the cities the user will move to ("Open to remote or relocation to Pune / Bengaluru / Hyderabad") instead of a generic "open to relocation". Recruiters filter by location. Only list cities the user confirms.
+- Name the cities the user will move to ("Open to remote; relocating to Pune / Bengaluru / Hyderabad") instead of a generic "open to relocation". Recruiters filter by location. Only list cities the user confirms.
+- The line lives once in `profile.json` as `location.line`; the contact line, form answers and portal profiles all use it word for word.
 
 ## 11. Layout and readability
 - One page, body text at least 9.4 pt where possible. If the build has to go below that, drop the lowest-value bullet or project instead and tell the user.

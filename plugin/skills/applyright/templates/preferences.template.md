@@ -3,7 +3,11 @@
 - 
 ## Experience band (skip roles asking more than this minimum)
 - 
-## Locations / work mode
+## Stretch roles (up to about a year over the band, labelled stretch)
+- yes / no
+## Locations / work mode (the resume line itself lives in profile.json as location.line)
+- 
+## Pay floor (skip postings whose ceiling is below it)
 - 
 ## Company type
 - 

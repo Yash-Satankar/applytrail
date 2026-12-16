@@ -12,7 +12,7 @@ Only run this when `applytrail.json` exists in the working folder. It is never r
 Never print the token in chat, logs or files other than `applytrail.json`. Read it from the file inside the code that sends the request.
 
 ## When to send
-- Right after each **submitted** application (step 8 of SKILL.md), with `"status": "applied"`.
+- Right after each **submitted** application (step 9 of SKILL.md), with `"status": "applied"`.
 - Optionally, for a job the user approved but will submit themselves later, with `"status": "saved"`.
 - Not for skipped jobs.
 
@@ -30,7 +30,7 @@ Headers: `Authorization: Bearer {token}`, `Content-Type: application/json`
   "workMode": "hybrid",
   "status": "applied",
   "appliedOn": "2026-12-12",
-  "jd": "full JD text kept in step 1",
+  "jd": "full JD text kept in step 2",
   "answers": [{ "question": "Notice period", "answer": "Immediate" }],
   "resume": {
     "fileName": "out/Name_Acme.pdf -> just the file name",
@@ -43,7 +43,7 @@ Headers: `Authorization: Bearer {token}`, `Content-Type: application/json`
 ```
 
 Field rules:
-- `companyName`, `roleTitle` required. `jobUrl`: the company's own apply link from step 1b when there is one.
+- `companyName`, `roleTitle` required. `jobUrl`: the company's own apply link from step 2 when there is one.
 - `workMode`: one of `onsite`, `hybrid`, `remote`, `unknown`. `source` (optional): `linkedin`, `naukri`, `greenhouse`, `lever`, `workday`, `company_portal`, `referral`, `email`, `other`; omit it to let ApplyTrail infer from the link.
 - `appliedOn`: `YYYY-MM-DD` in the user's local date.
 - `answers`: exactly what was entered on the form (from the answers bank or what the user confirmed). Drop `answers` if `send_answers` is false.
