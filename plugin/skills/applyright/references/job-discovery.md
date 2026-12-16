@@ -29,14 +29,7 @@ Other sources:
 - A board or browser that cannot open a site: say so and use another route. Do not keep retrying.
 
 ## 3. Score each role before tailoring
-Give each role a short fit note and a rough shortlist chance, using:
-1. **Years**: the posting's minimum versus the user's experience. More than about one year over the band: skip unless the user wants stretch roles.
-2. **Must-have stack**: count the must-haves present in `profile.json`. A hard filter the user lacks (for example "strong Java and Spring Boot" for a Node.js developer) usually means skip, or apply only as a labelled stretch.
-3. **Company tier**: from `targets.md`. Higher for tiers that read resumes.
-4. **Location and mode**: matches the user's cities and remote preference, including real on-site requirements and shift hours.
-5. **Pay**: under the user's current or expected pay floor in their preferences means skip.
-6. **Freshness**: posted or updated in the last few weeks; reject listings that no longer load.
-Present the list ranked, with one line each: role, company, why it fits, the main gap, and the chance (high / medium / stretch). Tailor and apply only to what the user approves, or to the clear fits if they asked you to go ahead.
+Read each survivor's full description, then score it with `references/fit-score.md` (hard stops, then a 0-100 score by tier, stack, years, location and channel). Present the list ranked by score, one line each in that file's format. Tailor and apply only to what the user approves, or to the high band if they asked you to go ahead, in score order.
 
 ## 4. Keep the targets file current
-After each session, add companies that fit to `targets.md`, mark ones applied to (with the date) and ones to skip (with the reason), so the next search does not redo the same work. Record recurring gaps (for example NestJS or MongoDB showing up in many postings) and tell the user: they are the best candidates for a small real project.
+After each session, add companies that fit to `targets.md`, mark ones applied to (with the date) and ones to skip (with the reason), so the next search does not redo the same work. Keep the "Results by tier" table current (see `fit-score.md`, section 5). Record recurring gaps (for example NestJS or MongoDB showing up in many postings) and tell the user: they are the best candidates for a small real project.

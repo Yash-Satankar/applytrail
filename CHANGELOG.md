@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Applyright 1.6.0
+- **Fit score before any tailoring** (`references/fit-score.md`): hard stops (hard skips, years far over the band, a missing primary stack, pay under the floor, dead or duplicate postings), then a 0-100 score from the company tier in `targets.md`, must-have and nice-to-have coverage, years, location and channel, minus the screening signals the user's targets list. The band sets the effort: full tailoring with rewrites, reorder only, labelled stretch, or skip.
+- **Results by tier:** the applied log records tier and score; about every 20 applications Claude counts replies and interviews per tier and suggests moving effort to the tiers that reply.
+- **Hiring-manager pass, structured** (`references/hiring-manager-pass.md`): does the top third answer this JD, is every claim specific and true, which interview questions the resume invites, and a "would call: yes / maybe / no" verdict shown before approval.
+- **Consistency check:** `profile.json` gains `experience_years`, `availability` and a `location` block whose `line` (for example "Open to remote; relocating to Pune / Bengaluru") is used word for word on the resume, in form answers and on portal profiles. The build fails if the headline drops `primary_role`, the location line differs or the stated years differ; the hiring-manager pass also compares form answers and the portal profile.
+- **Faster runs:** steps renumbered 1-10 with cheap checks first; nothing is built or rewritten for a role that has not passed the fit score, and each file is read once, at the step that needs it.
+
 ### Applyright 1.5.0
 - **Hiring-manager pass** before every resume is shown: what kind of developer it reads as in ten seconds, whether the headline matches the bullets, lines that invite doubt, and consistency with the user's canonical identity.
 - **Consistency everywhere:** `profile.json` is the single source for role, headline, titles and dates; a new `profiles.md` (template included) tracks every job-portal profile and when it was last synced, and lists what to update when the master changes.

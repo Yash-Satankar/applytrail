@@ -2,8 +2,19 @@
   "name": "ALEX SHARMA",
   "primary_role": "Backend Developer (Node.js)",
   "headline": "Backend Developer (Node.js) · 3 Years",
+  "experience_years": 3,
+  "availability": "Immediately available",
+  "location": {
+    "base": "Pune, India",
+    "remote": true,
+    "relocate_to": [
+      "Bengaluru",
+      "Hyderabad"
+    ],
+    "line": "Open to remote; relocating to Bengaluru / Hyderabad"
+  },
   "contact": [
-    "Pune, India · Open to remote / relocation · +91 90000 00000 · alex.sharma@example.com",
+    "Pune, India · Open to remote; relocating to Bengaluru / Hyderabad · +91 90000 00000 · alex.sharma@example.com",
     "linkedin.com/in/alexsharma · github.com/alexsharma"
   ],
   "contact_check": {
