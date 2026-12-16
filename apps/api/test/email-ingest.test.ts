@@ -75,7 +75,8 @@ describe('ingest', () => {
   });
 
   it('a clear rejection matched by company + role applies Rejected, on the timeline with source and evidence, undoable', async () => {
-    const { id } = await save({ companyName: 'Acme Robotics', roleTitle: 'Backend Engineer' });
+    // Applied before the email's date (8 Oct 2026), so the email's event is the latest on the timeline whatever today is.
+    const { id } = await save({ companyName: 'Acme Robotics', roleTitle: 'Backend Engineer', appliedOn: '2026-10-01' });
     await save({ companyName: 'Acme Robotics', roleTitle: 'Data Engineer' });
     const r = await ingestEmail(db, userId, 'imap', await fixture('acme-rejection.eml'));
     expect(r).toMatchObject({ outcome: 'applied', category: 'rejected', applicationId: id });
@@ -144,7 +145,8 @@ describe('confidence: job portal sender + the job’s own link', () => {
   });
 
   it('a "viewed" notice from LinkedIn matched by the job link scores high and applies, undoable', async () => {
-    const { id } = await save({ companyName: 'Initech', roleTitle: 'Node JS Developer', jobUrl: LINKEDIN_JOB });
+    // Applied before the email's date (10 Oct 2026), so the email's event is the latest on the timeline whatever today is.
+    const { id } = await save({ companyName: 'Initech', roleTitle: 'Node JS Developer', jobUrl: LINKEDIN_JOB, appliedOn: '2026-10-01' });
     const preview = await previewEmail(db, userId, await fixture('linkedin-viewed.eml'));
     expect(preview).toMatchObject({ category: 'viewed', match: { by: 'url' }, proposal: { to: 'viewed', confidence: 0.92, disposition: 'applied' } });
     const r = await ingestEmail(db, userId, 'imap', await fixture('linkedin-viewed.eml'));
