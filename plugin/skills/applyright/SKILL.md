@@ -1,11 +1,11 @@
 ---
 name: applyright
-description: Tailor your resume to each job description (one page, JD keywords in bold, no invented facts), ATS-check it, then fill the application in the browser with your own saved answers after you approve. Works for anyone; set up once from your resume.
+description: Tailor your resume to each job description (one page, JD keywords in bold, no invented facts), ATS-check it, then fill the application in the browser with your own saved answers after you approve. Then draft a note to the hiring team, keep follow-ups on schedule and prepare interviews from your own story bank. Works for anyone; set up once from your resume.
 ---
 
 # Applyright
 
-A per-job loop: read the JD, fit-check it, tailor a one-page resume from **your** locked profile, verify nothing was invented, then apply in the browser with your standard answers, only after you approve. Nothing about any person is built in: everything personal lives in files you create during onboarding.
+A per-job loop: read the JD, fit-check it, tailor a one-page resume from **your** locked profile, verify nothing was invented, then apply in the browser with your standard answers, only after you approve. After applying it helps a person read the application: an outreach note, follow-ups on time, and interview prep built from your real stories. Nothing about any person is built in: everything personal lives in files you create during onboarding.
 
 **Two places.** This skill's own folder holds only instructions and templates (`references/resume-build.md`, `templates/`, `jobs/example_*.json`) and may be read-only. All personal files live in a **working folder** the user chooses (ask where; respect any storage preference they have stated). Create `jobs/`, `references/` and `out/` there.
 
@@ -15,10 +15,16 @@ Files in the working folder:
 - `references/preferences.md`: roles, experience band, locations and your hard skips (template in `templates/`).
 - `references/applied-log.md`: one line per application or skip, with its tier and fit score.
 - `references/profiles.md`: every job-portal profile the user has, the headline it shows and when it was last synced with `profile.json`.
+- `references/contacts.md`: people at target companies (hiring managers, recruiters, interviewers, earlier contacts) and what happened with each.
+- `references/story-bank.md`: the user's interview stories in STAR+R form, reused across interviews.
+- `references/seen-postings.md`: every posting already looked at, so a repeat search shows only new roles.
 - `references/targets.md`: where to aim: company-type tiers, named target companies, what to deprioritise and recurring gaps (template in `templates/targets.template.md`).
 - `jobs/<company>.json`: one tailoring config per job (copy `<skill folder>/jobs/example_node_backend.json`).
 - `<skill folder>/references/job-discovery.md`: finding live roles (ATS job-board APIs first) and keeping `targets.md` current.
 - `<skill folder>/references/fit-score.md`: hard stops, a 0-100 fit score by company tier, stack, years and location, and how much effort each band gets.
+- `<skill folder>/references/outreach.md`: finding one person to write to (warm contact first) and drafting a short note for them.
+- `<skill folder>/references/follow-ups.md`: when each application is due a follow-up, to whom, and the draft.
+- `<skill folder>/references/interview-prep.md`: a one-page brief per round, likely questions mapped to the story bank, practice and the thank-you note.
 - `<skill folder>/references/hiring-manager-pass.md`: reading each tailored resume as the person hiring for that role, plus the consistency check against the canonical profile.
 - `<skill folder>/references/resume-review.md`: a recruiter-style review of the profile (identity, claims, results, gaps, skills list).
 - `<skill folder>/references/resume-build.md`: how to render and verify the PDF. Claude follows it itself with the tools in the session (code execution or a browser's print-to-PDF); no script is shipped.
@@ -33,13 +39,14 @@ Files in the working folder:
 3b2. **Draft `references/targets.md`** from the template with the user: company types ranked into numbered tiers (the fit score uses the tier number), the signals recruiters read as plus or minus, named companies, what to skip. A friend's or recruiter's analysis of their resume is a good source; record only what the user confirms.
 3c. **Review it.** Run `references/resume-review.md` on the draft and discuss the findings with the user before saving.
 4. **Show everything and get explicit confirmation** line by line before saving. These files hold personal data: keep them local, never print them into public places, never commit them (see `.gitignore`).
+4b. Create empty `references/contacts.md`, `references/story-bank.md` and `references/seen-postings.md` from the templates, and ask whether their LinkedIn is free or Premium (outreach note limit 200 or 300 characters) for `preferences.md`. Offer to draft their first two or three stories from the most recent role; save only what they confirm.
 5. Copy the example job config into `jobs/`, adjust its project ids and skills to the new profile, and do one test build to confirm PDF rendering works in this session.
 6. **Optional: connect ApplyTrail.** Ask once whether they use ApplyTrail (an open-source job tracker). If yes, follow the setup in `references/applytrail-sync.md`. If no, skip it; nothing else changes.
 
 ## Steps per job
 Cheap checks come first. Until a role passes step 3, use only the JD text, `preferences.md`, `targets.md`, the applied log and the skills and years in `profile.json`: do not build, rewrite or open the form. Read each file once per session, at the step that needs it, not up front.
 
-1. **Searching instead of one posting?** When the user asks you to find roles, follow `references/job-discovery.md` to find live roles on the employers' own job boards, then score them all with step 3 and show one ranked list before tailoring any.
+1. **Searching instead of one posting?** When the user asks you to find roles, follow `references/job-discovery.md` to find live roles on the employers' own job boards, drop postings already in `references/seen-postings.md`, then score the rest with step 3 and show one ranked list before tailoring any.
 2. **Duplicate and live check.** Read `references/applied-log.md`. If the company+role (or the same company within 3 months) is listed, skip; some portals (Lever) block re-applying for 3 months and only say so at submit. Open the company's own apply link (not just a job-board listing) and confirm the posting and form load; aggregators list stale postings. Keep the full JD text and pull out role, must-haves, nice-to-haves, years asked, location and work mode, and pay if shown.
 3. **Fit score.** Follow `references/fit-score.md`: hard stops first, then the 0-100 score and band. Show the one-line result (tier, score, band, the reason it fits, the main gap). Under 35, or a hard stop: skip and log why. The band sets the effort for the steps below.
 4. **Write `jobs/<company>.json`** (copy the example) with the `fit` block from step 3:
@@ -53,8 +60,15 @@ Cheap checks come first. Until a role passes step 3, use only the JD text, `pref
 8. **Apply** with browser tools. Prefer the company's own career page and Greenhouse/Lever/Ashby/Workable. Upload the tailored PDF. Fill from `references/answers-bank.md`, with title, years, city, relocation and notice exactly as in `profile.json`; ask about CONFIRM items and anything not in the bank. Never answer salary or experience questions with invented numbers.
    - **Resume upload.** Some browser tools cannot open a file picker. If so, save the PDF where the user can reach it, fill every other field, ask them to click the attach button and pick the named file, and verify the file name shows before submitting.
    - **Stop and hand over** at CAPTCHAs, logins that need the user's password, OTPs, or if a site freezes. Never create accounts without their yes, never type passwords yourself.
-9. **Log** every submitted or skipped job as one line in `references/applied-log.md` (date | company | role | tier | fit score | portal | resume file | status or skip reason), right after each submit. About every 20 applications, run the results review in `references/fit-score.md`.
+9. **Log** every submitted or skipped job as one line in `references/applied-log.md` (date | company | role | tier | fit score | portal | resume file | status or skip reason | follow-ups and outreach), right after each submit, and add the posting to `references/seen-postings.md`. About every 20 applications, run the results review in `references/fit-score.md`.
 10. **ApplyTrail sync** (only if `applytrail.json` exists): right after logging a submitted job, send it to ApplyTrail as described in `references/applytrail-sync.md`: the JD, the answers actually entered, and the exact resume PDF's file name, text and keyword coverage. Never let a failed sync block or undo the application; queue it and tell the user. At the start of each run, retry anything left in `out/applytrail-pending.jsonl`.
+11. **Get it read** (high band, roles the user marks as favourites, and medium on request): follow `references/outreach.md` to find one person and draft a short note. Show it with the application summary; the user sends it.
+
+## After applying
+- **Start of each session:** run the follow-up check in `references/follow-ups.md` and show what is due before looking for new roles. Answers on live applications move faster than new applications.
+- **A reply arrives:** update the applied log status (and ApplyTrail if connected). An assessment, screen or interview starts `references/interview-prep.md` the same day.
+- **After each interview:** the thank-you note within 24 hours, then the debrief in `references/interview-prep.md`.
+- **About every 20 applications:** the results review in `references/fit-score.md`, by tier and by channel.
 
 ## Consistency everywhere
 Hiring managers cross-check the resume, LinkedIn and the job-portal profile. A mismatched title or date reads as a red flag.
@@ -88,5 +102,6 @@ Feedback from a friend, recruiter or resume parser: do not edit anything yet. Ma
 - Titles stay exactly as on the user's official letters. Never retitle roles or change dates, metrics or grades.
 - Honest gaps beat fake keywords: if the JD wants a tool the user has not used, leave it out and mention the gap.
 - A headline or summary never leads with a skill the user used only in side projects; form answers about years of a skill count job time, not project time.
+- Outreach notes, follow-ups and thank-you notes are drafts. Claude sends an email only after the user approves the exact text and recipient, and never sends on LinkedIn or any job platform's chat. Never guess a person's name or email address.
 - Quality over volume: roughly 10-15 well-matched applications a day, never mass-apply. Spend effort by fit band, highest first.
-- Personal files (`profile.json`, `references/*.md`, `jobs/*`, `out/*`, `applytrail.json`) stay private and are never uploaded anywhere without the user's say-so. The only exception they opt into is ApplyTrail sync to the tracker they connected. Never print the ApplyTrail token.
+- Personal files (`profile.json`, `references/*.md` including contacts and the story bank, `jobs/*`, `out/*`, `applytrail.json`) stay private and are never uploaded anywhere without the user's say-so. The only exception they opt into is ApplyTrail sync to the tracker they connected. Never print the ApplyTrail token.

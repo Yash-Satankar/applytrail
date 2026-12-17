@@ -6,6 +6,7 @@ import { detectedSubmissionSchema, recordDetectedSubmission } from './detected';
 import { requireAuth } from '../auth/middleware';
 import type { Db } from '../db/client';
 import { parse } from '../lib/http';
+import { getChannelStats } from '../stats/channels';
 import { getStats } from '../stats/service';
 import { getFollowUps } from './follow-ups';
 import {
@@ -180,6 +181,9 @@ export function trackerRouter(db: Db): Router {
   });
   router.get('/stats', requireAuth, async (req, res) => {
     res.json(await getStats(db, req.auth!.userId));
+  });
+  router.get('/stats/channels', requireAuth, async (req, res) => {
+    res.json(await getChannelStats(db, req.auth!.userId));
   });
   router.get('/reviews', requireAuth, async (req, res) => {
     const rows = await listPendingReviews(db, req.auth!.userId);

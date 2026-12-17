@@ -189,6 +189,25 @@ export interface Stats {
   needsYou: { reviews: number; followUps: number; ghosts: number; mailbox?: number; total: number };
 }
 
+/** GET /api/stats/channels: where replies come from. Rates describe what happened, not why. */
+export interface ChannelRow {
+  source: import('@jt/shared').ApplicationSource;
+  applied: number;
+  replied: number;
+  interviews: number;
+  replyRate: number;
+  medianDaysToReply: number | null;
+  waiting: number;
+  enoughData: boolean;
+}
+
+export interface ChannelStats {
+  minSample: number;
+  total: Omit<ChannelRow, 'source' | 'enoughData'>;
+  channels: ChannelRow[];
+  best: import('@jt/shared').ApplicationSource | null;
+}
+
 export interface NextFollowUp {
   applicationId: string;
   companyName: string;

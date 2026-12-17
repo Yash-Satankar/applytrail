@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+### Applyright 1.7.0
+Ideas from [career-ops](https://github.com/career-ops-hq/career-ops) (MIT), rewritten for Applyright's rules (drafts only, nothing invented, canonical identity).
+- **Outreach** (`references/outreach.md`): after a high-band submit, find one person to write to (an earlier contact in `contacts.md` first, then the hiring manager, the recruiter, a peer) from public pages, never a guessed name, and draft a three-sentence note shaped for who it is for, within LinkedIn's 200 or 300 characters. The user sends it.
+- **Follow-ups** (`references/follow-ups.md`): a cadence (10 days after applying, 5 after an assessment, a thank-you within 24 hours of an interview, two follow-ups then `cold`), who it goes to, and drafts without filler. Each session starts with what is due. Uses ApplyTrail's Follow-ups inbox when connected.
+- **Interview prep and story bank** (`references/interview-prep.md`, `templates/story-bank.template.md`): a one-page brief per round, likely questions by interviewer mapped to the user's own STAR+R stories, gaps turned into questions for the user, practice with feedback, and a debrief.
+- **Faster searches:** `seen-postings.md` drops postings already looked at, adjacent titles (lateral, stretch, pivot) widen the search with the user's yes, and signs of stale or reposted postings are noted before any tailoring.
+- **Results by channel:** the results review also compares replies per channel (5+ applications each) and with or without an outreach note, reporting what happened rather than why.
+- The applied log gains a last column for outreach and follow-up dates (older lines read it as empty). `contacts.md`, `story-bank.md`, `seen-postings.md`, `targets.md` and `profiles.md` are git-ignored.
+
+### ApplyTrail
+- **Where replies come from** (Follow-ups screen, `GET /api/stats/channels`): applied, replies, interviews and median days to the first reply for each channel. Rates are compared only once a channel has 5 or more applications, and the screen says what happened, not why.
+
 ### Applyright 1.6.0
 - **Fit score before any tailoring** (`references/fit-score.md`): hard stops (hard skips, years far over the band, a missing primary stack, pay under the floor, dead or duplicate postings), then a 0-100 score from the company tier in `targets.md`, must-have and nice-to-have coverage, years, location and channel, minus the screening signals the user's targets list. The band sets the effort: full tailoring with rewrites, reorder only, labelled stretch, or skip.
 - **Results by tier:** the applied log records tier and score; about every 20 applications Claude counts replies and interviews per tier and suggests moving effort to the tiers that reply.

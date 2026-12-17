@@ -94,6 +94,7 @@ All under `/api`, JSON, authenticated by session cookie (web) or `Authorization:
 | `GET/PATCH /profile` | Profile: the single source of truth for experience, notice period, relocation, location, CTC (encrypted) and resume text |
 | `GET /follow-ups` | Due follow-ups, no-response items, ghost suggestions (never auto-applied) |
 | `GET /stats` | Inbox numbers (week = Monday 00:00, user timezone), replies this week, next follow-up, badge counts |
+| `GET /stats/channels` | Results by channel: applied, replies, interviews, waiting and median days to first reply per source; rates compared only at 5+ applications per channel |
 | `POST /applications/:id/ghost/dismiss` | "Not yet" on a ghost suggestion (until new activity or `GHOST_SUGGEST_DAYS`) |
 | `GET /config` | Public: what signed-out screens need (`sessionTtlDays`, `signupMode`, `needsSetup`, `emailEnabled`, `demo`) |
 | `GET /reviews` | Automatic changes waiting for review |

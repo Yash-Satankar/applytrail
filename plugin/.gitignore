@@ -8,3 +8,8 @@ out/*
 !out/.gitkeep
 __pycache__/
 applytrail.json
+references/contacts.md
+references/story-bank.md
+references/seen-postings.md
+references/targets.md
+references/profiles.md

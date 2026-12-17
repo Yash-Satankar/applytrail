@@ -28,8 +28,17 @@ Other sources:
 - **Job boards** (LinkedIn, Naukri, Indeed and others): good for local and small companies. Treat every listing as possibly stale or reposted ("aggregated from external source"); confirm on the employer's own page before tailoring.
 - A board or browser that cannot open a site: say so and use another route. Do not keep retrying.
 
+## 2b. Only show what is new
+Keep `references/seen-postings.md` in the working folder: one line per posting already looked at (date first seen | company | title | canonical link or ATS job id | decision: applied / skipped (reason) / later). Before scoring, drop every posting already listed, so a repeat search shows only new roles and nothing is re-read or re-scored. Add each new posting once it has a decision. A posting with the same company and title but a new id after a recent skip is a repost: list it, but keep the earlier decision unless the JD changed.
+
+## 2c. Search under every title the user's work fits
+The same job is posted under many names. From `profile.json`, propose titles the user is not searching for yet, each marked **lateral** (same work, another name: for a Node.js backend developer, "Backend Engineer", "Software Engineer, Backend", "API Developer", "Node.js Engineer"), **stretch** (one level up; say what a hiring manager would probe) or **pivot** (an adjacent role the profile already shows evidence for, such as "Full Stack Engineer (Node/React)"). Each needs a line from the profile as evidence. Add them to the roles in `references/preferences.md` only with the user's yes, and remove titles that keep producing hard stops.
+
+## 2d. Signs a posting may not be real or current
+Note these as observations, not verdicts, in the fit line: posted more than 30 days ago; the same title reposted every few weeks; no named team, poster or pay on a board that usually shows them; the apply link leads to a different company or a generic form; "urgent" roles that ask for personal documents up front. Two or more signs: tell the user before spending tailoring effort. Never treat a role as fake only because it is old.
+
 ## 3. Score each role before tailoring
 Read each survivor's full description, then score it with `references/fit-score.md` (hard stops, then a 0-100 score by tier, stack, years, location and channel). Present the list ranked by score, one line each in that file's format. Tailor and apply only to what the user approves, or to the high band if they asked you to go ahead, in score order.
 
 ## 4. Keep the targets file current
-After each session, add companies that fit to `targets.md`, mark ones applied to (with the date) and ones to skip (with the reason), so the next search does not redo the same work. Keep the "Results by tier" table current (see `fit-score.md`, section 5). Record recurring gaps (for example NestJS or MongoDB showing up in many postings) and tell the user: they are the best candidates for a small real project.
+After each session, add every posting looked at to `seen-postings.md`, add companies that fit to `targets.md`, mark ones applied to (with the date) and ones to skip (with the reason), so the next search does not redo the same work. Keep the "Results by tier" table current (see `fit-score.md`, section 5). Record recurring gaps (for example NestJS or MongoDB showing up in many postings) and tell the user: they are the best candidates for a small real project.
