@@ -6,6 +6,7 @@ import { createApplication } from '../src/applications/service';
 import { proposeStatus, undoEvent } from '../src/applications/status';
 import { closeDb, getDb } from '../src/db/client';
 import { applications, statusEvents } from '../src/db/schema';
+import { getChannelStats, MIN_CHANNEL_SAMPLE } from '../src/stats/channels';
 import { getStats, weekStart } from '../src/stats/service';
 import { createUser } from '../src/users/service';
 import { ORIGIN, resetDb } from './helpers';
@@ -175,5 +176,83 @@ describe('needsYou (nav badge and sidebar counts)', () => {
     // Dismissing the ghost suggestion ("Not yet") drops it from the count on every device.
     await db.update(applications).set({ ghostDismissedAt: NOW }).where(eq(applications.id, quiet));
     expect((await getStats(db, userId, NOW)).needsYou).toEqual({ reviews: 1, followUps: 1, ghosts: 0, portalSync: 0, emails: 0, mailbox: 0, total: 2 });
+  });
+});
+
+describe('GET /api/stats/channels (results by channel)', () => {
+  type Source = 'greenhouse' | 'lever' | 'email' | 'referral' | 'linkedin';
+  async function via(source: Source, appliedOn: string | null = '2026-09-28', status: 'applied' | 'saved' = 'applied') {
+    const { id } = (
+      await createApplication(db, userId, { companyName: `Co ${Math.random()}`, roleTitle: 'Dev', status, source, appliedOn, via: 'manual', confirmDuplicate: false }, 'manual')
+    ).application;
+    if (appliedOn === null) await db.update(applications).set({ appliedOn: null }).where(eq(applications.id, id));
+    return id;
+  }
+  const at = (iso: string) => new Date(iso);
+
+  it('counts applied, replies, interviews, waiting and median days to the first reply per source', async () => {
+    const g1 = await via('greenhouse'); // applied 28 Sep
+    await moveAt(g1, 'viewed', at('2026-10-01T06:00:00Z')); // 3 days
+    await moveAt(g1, 'interview', at('2026-10-02T06:00:00Z')); // same application: still one reply
+    await via('greenhouse'); // no reply, waiting
+    const e1 = await via('email');
+    await moveAt(e1, 'rejected', at('2026-09-29T06:00:00Z'), 'email'); // 1 day; a rejection is a reply
+
+    const s = await getChannelStats(db, userId, NOW);
+    expect(s.total).toMatchObject({ applied: 3, replied: 2, interviews: 1, waiting: 1, medianDaysToReply: 2 });
+    expect(s.channels.map((c) => c.source)).toEqual(['greenhouse', 'email']);
+    expect(s.channels[0]).toMatchObject({ source: 'greenhouse', applied: 2, replied: 1, interviews: 1, waiting: 1, replyRate: 0.5, medianDaysToReply: 3, enoughData: false });
+    expect(s.channels[1]).toMatchObject({ source: 'email', applied: 1, replied: 1, interviews: 0, waiting: 0, medianDaysToReply: 1 });
+    expect(s.best).toBeNull();
+  });
+
+  it('days to reply use the calendar date in the user timezone', async () => {
+    const id = await via('lever', '2026-09-28');
+    await moveAt(id, 'viewed', at('2026-09-28T19:00:00Z')); // 29 Sep 00:30 IST
+    expect((await getChannelStats(db, userId, NOW)).channels[0]!.medianDaysToReply).toBe(1);
+  });
+
+  it('leaves out saved, archived and future-dated applications, undone replies and ghosted', async () => {
+    await via('linkedin', null, 'saved');
+    const archived = await via('linkedin');
+    await db.update(applications).set({ archivedAt: new Date() }).where(eq(applications.id, archived));
+    const future = await via('linkedin');
+    await db.update(applications).set({ appliedOn: '2026-10-20' }).where(eq(applications.id, future)); // after today
+    const undone = await via('linkedin');
+    const ev = await moveAt(undone, 'interview', at('2026-10-01T06:00:00Z'));
+    await undoEvent(db, userId, undone, ev.id);
+    const ghost = await via('linkedin');
+    await moveAt(ghost, 'ghosted', at('2026-10-03T06:00:00Z'));
+
+    const s = await getChannelStats(db, userId, NOW);
+    expect(s.total).toMatchObject({ applied: 2, replied: 0, interviews: 0, medianDaysToReply: null });
+  });
+
+  it('names a best channel only when two or more channels have enough applications to compare', async () => {
+    for (let i = 0; i < MIN_CHANNEL_SAMPLE; i++) {
+      const r = await via('referral');
+      if (i < 3) await moveAt(r, 'viewed', at('2026-10-01T06:00:00Z'));
+    }
+    expect((await getChannelStats(db, userId, NOW)).best).toBeNull(); // only one comparable channel
+    for (let i = 0; i < MIN_CHANNEL_SAMPLE; i++) {
+      const g = await via('greenhouse');
+      if (i < 1) await moveAt(g, 'viewed', at('2026-10-01T06:00:00Z'));
+    }
+    const s = await getChannelStats(db, userId, NOW);
+    expect(s.channels.every((c) => c.enoughData)).toBe(true);
+    expect(s.best).toBe('referral');
+  });
+
+  it('is empty with no applications, requires auth and never shows another user’s data', async () => {
+    expect(await getChannelStats(db, userId, NOW)).toMatchObject({ channels: [], best: null, total: { applied: 0 } });
+    await via('email');
+    await createUser(db, { email: 'other2@example.com', password: 'correct horse battery' });
+    const app = createApp({ db });
+    const other = request.agent(app);
+    await other.post('/api/auth/login').set('Origin', ORIGIN).send({ email: 'other2@example.com', password: 'correct horse battery' }).expect(200);
+    const res = await other.get('/api/stats/channels');
+    expect(res.status).toBe(200);
+    expect(res.body).toMatchObject({ channels: [], total: { applied: 0 } });
+    expect((await request(app).get('/api/stats/channels')).status).toBe(401);
   });
 });

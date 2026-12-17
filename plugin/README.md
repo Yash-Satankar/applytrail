@@ -9,6 +9,10 @@ A Claude skill that applies to jobs for you the careful way: it reads the job de
 - Reads every tailored resume as the hiring manager would and keeps your title, dates and location line identical across the resume, form answers and job-portal profiles.
 - Checks the PDF the way an ATS parses it: one page, sections in order, email and phone extractable.
 - Applies through Claude's browser tools. It stops for CAPTCHAs, passwords and OTPs and never submits without your yes.
+- Gets the application read: finds one real person (hiring manager, recruiter or a peer; an earlier contact first) and drafts a short note within LinkedIn's limit. You send it.
+- Keeps follow-ups on time: shows what is due each session (10 days after applying, thank-you within a day of an interview), with drafts that never say "just checking in".
+- Prepares interviews: a one-page brief per round, likely questions mapped to your own STAR stories, practice one question at a time, and a story bank that grows with each interview.
+- Shows only new postings on repeat searches, suggests other titles your work fits, and compares which channels actually reply.
 
 ## Install (about a minute)
 1. In Claude, open **Plugins** and click **Add > Add marketplace**.
@@ -49,5 +53,8 @@ Your profile, answers, preferences, applied log, job configs, PDFs and `applytra
 ## Limits
 - Portals change; some block automation. Claude hands over at logins and CAPTCHAs.
 - Use it for well-matched roles. It is not a mass-apply bot.
+
+## Credits
+The outreach, follow-up cadence, story bank, seen-postings memory, adjacent titles and per-channel results in 1.7.0 were inspired by [career-ops](https://github.com/career-ops-hq/career-ops) (MIT License, Copyright (c) 2026 Santiago Fernández de Valderrama). Applyright's text is its own; no career-ops code or prompts are included.
 
 MIT licensed.

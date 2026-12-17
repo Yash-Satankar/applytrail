@@ -1,7 +1,7 @@
-import { PORTAL_SITE_LABELS, type ApplicationStatus, type FollowUpReason } from '@jt/shared';
+import { APPLICATION_SOURCE_LABELS, PORTAL_SITE_LABELS, type ApplicationStatus, type FollowUpReason } from '@jt/shared';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router';
-import { useApplications, useAssignEmail, useCheckEmail, useCreateFromEmail, useDismissEmail, useEmailStatus, useFeature, useFollowUps, usePortalPending, usePortalReview, useQuickUpdate, useReviewAny, useReviews, useStats, useUnmatchedEmails, type NewFromEmail, type PortalProposal, type UnmatchedEmail } from '../api/hooks';
+import { useApplications, useAssignEmail, useChannelStats, useCheckEmail, useCreateFromEmail, useDismissEmail, useEmailStatus, useFeature, useFollowUps, usePortalPending, usePortalReview, useQuickUpdate, useReviewAny, useReviews, useStats, useUnmatchedEmails, type NewFromEmail, type PortalProposal, type UnmatchedEmail } from '../api/hooks';
 import type { FollowUpItem, FollowUps } from '../api/types';
 import { Icon, type IconName } from '../components/Icon';
 import { ScreenHeader } from '../components/Layout';
@@ -219,6 +219,7 @@ export function FollowUpsPage() {
             )}
           </>
         )}
+        <ChannelResults />
       </main>
 
       <Sheet open={!!menuFor} onClose={() => setMenuFor(null)} title={menuFor?.companyName ?? ''}>
@@ -319,6 +320,49 @@ function AllClear(_props: { settings: FollowUps['settings'] }) {
         </dl>
       )}
     </div>
+  );
+}
+
+/**
+ * Results by channel (GET /api/stats/channels): applied, replies and interviews per source, so the
+ * user can put more effort where answers come from. It reports what happened, never why.
+ * Idea credit: career-ops (MIT) reports advance rates per hiring channel.
+ */
+function ChannelResults() {
+  const { data } = useChannelStats();
+  if (!data || data.total.applied === 0) return null;
+  const pct = (r: number) => `${Math.round(r * 100)}%`;
+  const comparable = data.channels.some((c) => c.enoughData);
+  return (
+    <section className="pt-1">
+      <SectionLabel className="pt-5" action={`${data.total.applied} applied`}>
+        Where replies come from
+      </SectionLabel>
+      <div className="px-4">
+        <article className="card pt-3 pb-3">
+          <ul className="m-0 flex list-none flex-col gap-2 p-0">
+            {data.channels.map((c) => (
+              <li key={c.source} className="flex items-baseline justify-between gap-3 text-[15px] leading-5">
+                <span className="truncate font-semibold">{APPLICATION_SOURCE_LABELS[c.source]}</span>
+                <span className="hint num shrink-0 text-right">
+                  {c.applied} applied · {c.replied} {c.replied === 1 ? 'reply' : 'replies'}
+                  {c.enoughData && ` (${pct(c.replyRate)})`}
+                  {c.interviews > 0 && ` · ${c.interviews} interview${c.interviews === 1 ? '' : 's'}`}
+                  {c.medianDaysToReply !== null && ` · ~${Math.round(c.medianDaysToReply)}d to reply`}
+                </span>
+              </li>
+            ))}
+          </ul>
+          <p className="hint m-0 mt-3">
+            {data.best
+              ? `${APPLICATION_SOURCE_LABELS[data.best]} has replied most often so far. This shows where answers came from, not why.`
+              : comparable
+                ? `Compare channels once two of them have ${data.minSample} or more applications.`
+                : `Rates show once a channel has ${data.minSample} applications.`}
+          </p>
+        </article>
+      </div>
+    </section>
   );
 }
 

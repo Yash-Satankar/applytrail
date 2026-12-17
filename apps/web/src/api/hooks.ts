@@ -4,6 +4,7 @@ import { api } from './client';
 import type {
   Answer,
   ApplicationDetail,
+  ChannelStats,
   ApplicationListItem,
   DuplicateMatch,
   FollowUps,
@@ -21,6 +22,8 @@ export const keys = {
   library: ['answer-library'] as const,
   profile: ['profile'] as const,
   stats: ['stats'] as const,
+  /** Under keys.stats, so every write that refreshes the stats refreshes this too. */
+  channelStats: ['stats', 'channels'] as const,
 };
 
 /** After any write that can change status/dates, list-style views are stale. */
@@ -63,6 +66,9 @@ export function useApplication(id: string) {
 
 /** Inbox numbers computed on the server (week = Monday 00:00 in the user's timezone). */
 export const useStats = () => useQuery({ queryKey: keys.stats, queryFn: () => api<Stats>('/stats') });
+
+/** Results by channel: applied, replies and interviews per source. */
+export const useChannelStats = () => useQuery({ queryKey: keys.channelStats, queryFn: () => api<ChannelStats>('/stats/channels') });
 
 export const useFollowUps = () => useQuery({ queryKey: keys.followUps, queryFn: () => api<FollowUps>('/follow-ups') });
 
