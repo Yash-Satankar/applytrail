@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Applyright 1.9.0
+- **Visual check after the ATS checks** (`references/resume-build.md`, step 4c): every built resume is rendered to a PNG (`out/previews/`) and Claude looks at it for margins, alignment, divider lines, even spacing, page fill, readability and the header. Anything that looks off is fixed with layout changes or wording that still passes every truth check, rebuilt and looked at again (two rounds at most). The report includes the result and the preview image.
+
 ### Applyright 1.8.0
 - **Section divider lines:** every resume now has a thin full-width line under each section heading (Summary, Skills, Experience, Projects, Achievements, Education). The line is drawn with CSS or `<hr>`, never typed characters, so ATS parsers read the same text as before; the parser-view check now also confirms no line characters leaked into the extracted text.
 

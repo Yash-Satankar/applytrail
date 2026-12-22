@@ -43,5 +43,20 @@ From `resume-review.md`, flag in the report:
 - a skills row longer than about 8 items, or a vendor-specific term (such as PL/SQL) the profile does not tie to that vendor;
 - a project marked in the profile as built on someone else's code whose text does not say so.
 
+## 4c. Visual check (after the ATS checks pass)
+The checks above prove the PDF is true and machine-readable. This one makes sure it looks good to the person who opens it.
+
+1. **Render the page as an image**: PNG at about 110 dpi (for example `pdftoppm -r 110 -png`, PyMuPDF, or a headless-browser screenshot of the HTML at A4 size). Save it next to the PDF as `out/previews/<same name>.png`.
+2. **Look at the image yourself** (open it as an image, not as extracted text) and check each point:
+   - **Margins:** even on the left and right; nothing runs into or past the right edge; no line, date or URL is clipped.
+   - **Alignment:** each job title and its dates sit on one line, dates flush right and lined up down the page, and titles start at the same left edge as the headings and body text; bullets and their wrapped lines share one indent.
+   - **Dividers:** every section heading has its thin full-width line, all the same weight, none missing or doubled.
+   - **Spacing:** the same gap above every section; no cramped block next to an airy one; no heading left alone at the bottom of the page.
+   - **Fill:** the page looks full but not crammed. A blank band of more than about a fifth of the page at the bottom means the font or spacing can go back up (never above 10 pt); text pressed against the bottom margin means it is too tight.
+   - **Readability:** body text no smaller than 9.4 pt; bold used only on matched keywords and titles, so it reads as emphasis and not as a wall; no single word stranded on its own line at the end of a bullet when a small rewording within the rules would fix it.
+   - **Header:** name, headline and contact lines centred; a contact line too long for one line breaks between items into two even lines, never leaving a `·` separator at a line end or splitting an email or URL.
+3. **Fix and rebuild** anything that looks wrong, using only layout changes (spacing, font size within the limits, bullet order from the job config) or wording that still passes every check in step 4. Then run step 4 again and look at the new image. Stop after two rounds and report what still looks off.
+4. Note in the report that the visual check passed, or what it flagged, and offer the preview image to the user.
+
 ## 5. Report to the user
-Give: PASS or FAIL with the reason, page count and font size, quality warnings, keywords matched, gaps not claimed, coverage, the rewritten lines (original vs new), and the PDF. Then run `hiring-manager-pass.md` and add its five lines. Look at the rendered PDF once yourself before reporting.
+Give: PASS or FAIL with the reason, page count and font size, the visual check result, quality warnings, keywords matched, gaps not claimed, coverage, the rewritten lines (original vs new), and the PDF. Then run `hiring-manager-pass.md` and add its five lines. Attach the preview image from step 4c.
