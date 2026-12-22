@@ -20,13 +20,14 @@ For each term in the job config's `keywords`:
 Single-column, ATS-safe HTML printed to PDF (headless Chrome or Edge `--print-to-pdf`, or any HTML-to-PDF tool in the session):
 - A4, margins about 0.45 in top/bottom and 0.55 in sides, Arial or Liberation Sans, plain text only (no tables, columns, icons, images or text boxes).
 - Name centred (about 19 pt), headline bold under it, contact lines (from `contact`, which carries `location.line` word for word), then sections in this order: Summary, Skills, Experience, Projects (if any), Achievements (if any), Education.
+- A thin horizontal divider line under every section heading, running the full text width: a CSS rule such as `border-bottom: 0.6pt solid #444` on the heading, or an `<hr>`. It is drawn, not typed, so never build it from underscores, dashes or box characters, and never put it in a table or image. Keep it tight (about 1 pt above the line, 2 pt below) so it costs little space.
 - Matched keywords in **bold only**: no highlight colour, no underline. Match whole words, case-insensitively for terms longer than 3 characters and case-sensitively for short ones, and never nest or double-bold.
 - Start at 10 pt body text. If it runs past one page, reduce by 0.2 pt at a time down to 9.4 pt. If it still does not fit, drop the lowest-value project or bullet from the job config and tell the user. Go below 9.4 pt (never below 8.6 pt) only if the user asks for it.
 - Name the file `<Name>_Resume_<Company>.pdf` in the working folder's `out/`, using only letters, digits and underscores.
 
 ## 4. Verify (all must pass)
 1. **One page.** Count the pages of the PDF.
-2. **Parser view.** Extract the PDF's text (for example with a PDF text library). Confirm sections appear in the order above on their own lines.
+2. **Parser view.** Extract the PDF's text (for example with a PDF text library). Confirm sections appear in the order above on their own lines, and that the divider lines left no text behind (no runs of `_`, `-`, `─` or `|`).
 3. **Contact.** The `contact_check` email and phone fragment appear in the extracted text.
 4. **Vocabulary.** Every word in the headline, summary and every rewrite exists somewhere in `profile.json` (ignore case and trailing punctuation). Any unknown word fails the build: it means a fact or tool was invented. Fix the wording, do not add the word to the profile.
 5. **Numbers.** Every number in the extracted text (counts, percentages, years, amounts) exists in `profile.json`. A new number fails the build.
