@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Applyright 1.8.0
+- **Section divider lines:** every resume now has a thin full-width line under each section heading (Summary, Skills, Experience, Projects, Achievements, Education). The line is drawn with CSS or `<hr>`, never typed characters, so ATS parsers read the same text as before; the parser-view check now also confirms no line characters leaked into the extracted text.
+
 ### Applyright 1.7.0
 Ideas from [career-ops](https://github.com/career-ops-hq/career-ops) (MIT), rewritten for Applyright's rules (drafts only, nothing invented, canonical identity).
 - **Outreach** (`references/outreach.md`): after a high-band submit, find one person to write to (an earlier contact in `contacts.md` first, then the hiring manager, the recruiter, a peer) from public pages, never a guessed name, and draft a three-sentence note shaped for who it is for, within LinkedIn's 200 or 300 characters. The user sends it.
