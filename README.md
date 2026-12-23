@@ -14,6 +14,8 @@ ApplyTrail has two parts that work alone or together:
 
 Save a job from your phone's share sheet or a browser extension. Your applications then update from job emails and job portals, under rules you can always see and undo. Before each interview you get a prep pack, and you can ask questions about your whole search. Open source and self-hostable; AI is optional and uses your own key.
 
+[View screenshots](https://yash-satankar.github.io/applytrail/#screens) · [Practise three interview questions with Ctrl+AI](https://yash-satankar.github.io/applytrail/interview.html)
+
 **[Try the live demo](https://yash-satankar.github.io/applytrail/demo.html)** (fictional data, read-only; it may take a minute to wake up) · **[Website and docs](https://yash-satankar.github.io/applytrail/)** · **[Chrome extension](https://github.com/Yash-Satankar/applytrail/releases/latest)** · **[Self-host it](docs/self-hosting.md)** · **[Free hosting](docs/free-hosting.md)**
 
 ![ApplyTrail on desktop: the application list and a timeline updated from email and the browser extension](docs/images/desktop.png)
