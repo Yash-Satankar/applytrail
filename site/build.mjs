@@ -15,7 +15,7 @@ rmSync(OUT, { recursive: true, force: true });
 mkdirSync(path.join(OUT, 'docs/adr'), { recursive: true });
 
 const fill = (s) => s.replaceAll('%DEMO_URL%', DEMO_URL).replaceAll('%REPO_URL%', REPO_URL);
-for (const f of ['index.html', 'demo.html', 'interview.html', 'kit-terms.html', 'kit-refunds.html', 'kit-delivery.html', 'styles.css']) writeFileSync(path.join(OUT, f), fill(readFileSync(path.join(ROOT, 'site', f), 'utf8')));
+for (const f of ['index.html', 'demo.html', 'interview.html', 'sql.html', 'kit-terms.html', 'kit-refunds.html', 'kit-delivery.html', 'styles.css']) writeFileSync(path.join(OUT, f), fill(readFileSync(path.join(ROOT, 'site', f), 'utf8')));
 cpSync(path.join(ROOT, 'apps/web/public/favicon.svg'), path.join(OUT, 'favicon.svg'));
 cpSync(path.join(ROOT, 'docs/images'), path.join(OUT, 'images'), { recursive: true });
 writeFileSync(path.join(OUT, '.nojekyll'), '');
